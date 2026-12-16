@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-label="Anime-style avatar of Benyuan Liu holding a black cat">
+<defs>
+  <radialGradient id="bgG" cx="50%" cy="42%" r="60%">
+    <stop offset="0" stop-color="#3a1d6e"/><stop offset=".55" stop-color="#170c33"/><stop offset="1" stop-color="#07041a"/>
+  </radialGradient>
+  <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#ff00e5" stop-opacity=".55"/><stop offset=".6" stop-color="#8a2bff" stop-opacity=".25"/><stop offset="1" stop-color="#00f6ff" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6d2"/><stop offset="1" stop-color="#f7cdb0"/></linearGradient>
+  <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2d2552"/><stop offset=".5" stop-color="#15122a"/><stop offset="1" stop-color="#0b0918"/></linearGradient>
+  <linearGradient id="sweat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8df7a"/><stop offset="1" stop-color="#e0b84a"/></linearGradient>
+  <radialGradient id="iris" cx="50%" cy="60%" r="60%"><stop offset="0" stop-color="#8a5a3c"/><stop offset=".7" stop-color="#3b2218"/><stop offset="1" stop-color="#1a0f0b"/></radialGradient>
+  <radialGradient id="catEye" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6a0"/><stop offset="1" stop-color="#e8c21a"/></radialGradient>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>
+</defs>
+<style>
+  .spin{animation:spin 26s linear infinite;transform-origin:200px 205px}
+  .bob{animation:bob 4.5s ease-in-out infinite}
+  .blink{animation:blink 5.2s infinite;transform-box:fill-box;transform-origin:center}
+  .tail{animation:tail 3.2s ease-in-out infinite;transform-origin:118px 452px}
+  .cateye{animation:pulse 2.6s ease-in-out infinite}
+  .twinkle{animation:tw 2.4s ease-in-out infinite}
+  .twinkle.b{animation-delay:1.1s}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes bob{50%{transform:translateY(-5px)}}
+  @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+  @keyframes tail{50%{transform:rotate(-12deg)}}
+  @keyframes pulse{50%{opacity:.75}}
+  @keyframes tw{50%{opacity:.2;transform:scale(.6)}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+
+<!-- backdrop -->
+<rect width="400" height="500" fill="url(#bgG)"/>
+<g opacity=".35" stroke="#00f6ff" stroke-width=".6">
+  <path d="M0 410H400M0 440H400M0 470H400"/><path d="M40 500L120 380M120 500L160 380M200 500V380M280 500L240 380M360 500L280 380"/>
+</g>
+<circle cx="200" cy="205" r="165" fill="url(#halo)"/>
+<g class="spin" fill="none">
+  <circle cx="200" cy="205" r="150" stroke="#00f6ff" stroke-width="1.5" stroke-dasharray="4 10" opacity=".8"/>
+  <circle cx="200" cy="205" r="162" stroke="#ff00e5" stroke-width="1" stroke-dasharray="60 30 6 30" opacity=".7"/>
+</g>
+<g fill="#faff00" filter="url(#glow)">
+  <path class="twinkle" d="M330 90l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>
+  <path class="twinkle b" d="M62 140l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>
+  <path class="twinkle" d="M352 260l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="#00f6ff"/>
+</g>
+
+<g class="bob">
+  <!-- hair back -->
+  <path d="M88 225C72 120 140 62 205 64C278 66 334 120 314 226C312 238 307 246 300 252L100 252C93 244 90 236 88 225Z" fill="url(#hair)"/>
+
+  <!-- body / sweatshirt -->
+  <path d="M48 500C50 420 95 372 168 358L232 358C305 372 350 420 352 500Z" fill="url(#sweat)"/>
+  <path d="M168 358C180 374 220 374 232 358" fill="none" stroke="#c99a35" stroke-width="3"/>
+  <path d="M174 352C184 370 216 370 226 352L226 340L174 340Z" fill="#fbfbff"/>
+  <rect x="181" y="300" width="38" height="50" rx="12" fill="#f2c4a6"/>
+  <text x="246" y="455" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="34" fill="#fff" stroke="#2a3360" stroke-width="2.5" paint-order="stroke" transform="rotate(-4 246 455)">TEC</text>
+
+  <!-- head -->
+  <ellipse cx="98" cy="228" rx="13" ry="19" fill="#f6cbae"/>
+  <ellipse cx="302" cy="228" rx="13" ry="19" fill="#f6cbae"/>
+  <path d="M100 200C100 118 300 118 300 200C300 268 262 318 200 324C138 318 100 268 100 200Z" fill="url(#skin)"/>
+
+  <!-- bangs -->
+  <path d="M90 214C80 118 148 76 206 78C268 80 322 122 310 214L298 176L285 200L272 158L255 190L240 150L224 186L206 146L190 184L172 150L157 190L140 158L126 198L110 168Z" fill="url(#hair)"/>
+  <path d="M196 72C188 54 204 44 222 47C211 52 207 62 214 74Z" fill="#15122a"/>
+  <path d="M150 100C175 86 215 84 245 96" fill="none" stroke="#6a5cc4" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  <!-- neon rim light on hair -->
+  <path d="M306 205C314 140 284 96 236 84" fill="none" stroke="#00f6ff" stroke-width="2.5" opacity=".85" filter="url(#glow)"/>
+  <path d="M94 205C88 150 110 108 150 90" fill="none" stroke="#ff00e5" stroke-width="2.5" opacity=".75" filter="url(#glow)"/>
+
+  <!-- brows -->
+  <path d="M140 176Q160 168 180 175" stroke="#1b1530" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M220 175Q240 168 260 176" stroke="#1b1530" stroke-width="4" fill="none" stroke-linecap="round"/>
+
+  <!-- eyes -->
+  <g class="blink">
+    <ellipse cx="162" cy="217" rx="15" ry="19" fill="url(#iris)"/>
+    <circle cx="157" cy="210" r="5.5" fill="#fff"/><circle cx="167" cy="224" r="2.5" fill="#fff" opacity=".85"/>
+    <path d="M144 205Q162 192 180 205" stroke="#120c1c" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </g>
+  <g class="blink">
+    <ellipse cx="238" cy="217" rx="15" ry="19" fill="url(#iris)"/>
+    <circle cx="233" cy="210" r="5.5" fill="#fff"/><circle cx="243" cy="224" r="2.5" fill="#fff" opacity=".85"/>
+    <path d="M220 205Q238 192 256 205" stroke="#120c1c" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- glasses -->
+  <g fill="rgba(170,230,255,.10)" stroke="#d9c38a" stroke-width="3">
+    <circle cx="162" cy="216" r="31"/><circle cx="238" cy="216" r="31"/>
+  </g>
+  <path d="M193 212Q200 206 207 212" stroke="#d9c38a" stroke-width="3" fill="none"/>
+  <path d="M131 210L104 214M269 210L296 214" stroke="#d9c38a" stroke-width="3"/>
+  <path d="M146 196L156 190M222 196L232 190" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+
+  <!-- blush, nose, mouth -->
+  <ellipse cx="138" cy="256" rx="16" ry="8" fill="#ff7aa8" opacity=".45"/>
+  <ellipse cx="262" cy="256" rx="16" ry="8" fill="#ff7aa8" opacity=".45"/>
+  <path d="M199 240Q202 248 197 250" stroke="#d99a84" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M180 266Q200 292 220 266Q200 274 180 266Z" fill="#c4475f"/>
+  <path d="M188 270Q200 274 212 270" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+  <!-- black cat -->
+  <path class="tail" d="M118 452C88 470 70 490 92 500" fill="none" stroke="#141019" stroke-width="26" stroke-linecap="round"/>
+  <ellipse cx="160" cy="430" rx="78" ry="58" fill="#141019" transform="rotate(-18 160 430)"/>
+  <g fill="#141019">
+    <path d="M96 318L100 270L130 302Z"/><path d="M150 300L176 268L182 318Z"/>
+    <circle cx="138" cy="338" r="48"/>
+    <!-- fluff -->
+    <path d="M92 346l-10 6 12 2-8 10 12-2M184 350l10 6-12 2 8 10-12-2" stroke="#141019" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <path d="M104 284L108 300L122 302Z" fill="#3a2740"/><path d="M172 282L160 300L176 306Z" fill="#3a2740"/>
+  <g class="cateye" filter="url(#glow)">
+    <ellipse cx="120" cy="336" rx="11" ry="10" fill="url(#catEye)"/>
+    <ellipse cx="156" cy="336" rx="11" ry="10" fill="url(#catEye)"/>
+  </g>
+  <ellipse cx="120" cy="336" rx="2.6" ry="8" fill="#0b0810"/><ellipse cx="156" cy="336" rx="2.6" ry="8" fill="#0b0810"/>
+  <circle cx="123" cy="332" r="2" fill="#fff"/><circle cx="159" cy="332" r="2" fill="#fff"/>
+  <path d="M134 352L138 356L142 352" fill="#ff8fb3"/>
+  <path d="M138 356Q132 362 127 358M138 356Q144 362 149 358" stroke="#4a3a55" stroke-width="2" fill="none"/>
+  <path d="M106 352L84 348M106 357L86 360M170 352L192 348M170 357L190 360" stroke="#6b5a78" stroke-width="1.5"/>
+
+  <!-- arms holding the cat -->
+  <path d="M70 470C70 420 120 392 222 384" fill="none" stroke="url(#sweat)" stroke-width="46" stroke-linecap="round"/>
+  <path d="M84 444C110 414 160 400 210 396" fill="none" stroke="#c99a35" stroke-width="2.5" opacity=".6"/>
+  <ellipse cx="236" cy="384" rx="20" ry="16" fill="#f6cbae"/>
+  <path d="M226 378q10-6 22 0M226 388q10-5 20 1" stroke="#d99a84" stroke-width="2" fill="none"/>
+  <path d="M330 500C330 470 300 452 252 462" fill="none" stroke="url(#sweat)" stroke-width="42" stroke-linecap="round"/>
+  <ellipse cx="236" cy="464" rx="22" ry="15" fill="#f6cbae"/>
+</g>
+
+<!-- tag -->
+<g transform="translate(18 18)" font-family="JetBrains Mono,Menlo,monospace">
+  <rect width="132" height="26" rx="3" fill="rgba(5,3,20,.7)" stroke="#00f6ff" stroke-width="1.2"/>
+  <text x="10" y="17.5" font-size="12" fill="#00f6ff">@BLIU · LV.PhD</text>
+</g>
+</svg>

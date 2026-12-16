@@ -5,7 +5,7 @@ const CONFIG = {
   scholar: "https://scholar.google.com/citations?user=XXXX",   // ← paste your Scholar profile link
   github:  "https://github.com/benyuanliu",
   cv:      "",                                                  // e.g. "assets/cv.pdf" once uploaded
-  photo:   "assets/photo.jpg"                                   // drop your photo here
+  photo:   "assets/avatar.svg"                                  // home-page avatar
 };
 /* =================================== */
 
