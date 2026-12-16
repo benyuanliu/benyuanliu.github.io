@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Astrophysics // Benyuan Liu</title>
+<meta name="claude:search" content="Astrophysics page of a cyberpunk personal academic website about undergraduate research on massive dusty star-forming galaxies in the early universe. A deep-space canvas with a parallax starfield, a glowing dusty spiral galaxy and neon spaceships with engine trails that fly around, follow the cursor and launch on click, plus a cosmic timeline. Orange, magenta and violet neon on black.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=JetBrains+Mono:wght@300;400;600&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+body{--line:rgba(255,122,26,.3)}
+.aurora{background:
+  radial-gradient(35% 30% at 75% 35%,rgba(255,90,20,.45),transparent 70%),
+  radial-gradient(30% 28% at 20% 70%,rgba(138,43,255,.5),transparent 70%),
+  radial-gradient(25% 25% at 50% 10%,rgba(255,0,229,.3),transparent 70%)}
+h1.page,h2{--holo:linear-gradient(90deg,#ffb21a,#ff5a1a,#ff00e5,#8a2bff,#ffb21a)}
+.tag{color:var(--org);text-shadow:0 0 10px var(--org)}
+</style>
+</head>
+<body data-page="astro">
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="aurora"></div><div class="noise"></div><div class="scan"></div>
+
+<main>
+<style>
+.ahero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:120px}
+.ahero .glitch{font-size:clamp(40px,7.6vw,104px);text-shadow:0 0 14px rgba(255,122,26,.9),0 0 40px rgba(255,0,229,.6),0 0 90px rgba(138,43,255,.5)}
+.ahero .glitch::before{color:#ffb21a}
+.sub{font-family:var(--mono);color:var(--org);font-size:clamp(14px,1.8vw,19px);margin:22px 0 14px;text-shadow:0 0 10px var(--org)}
+.ahero p{max-width:640px;font-size:19px;color:#d6c9f0}
+.ahero p b{color:#fff}
+.hud{margin-top:28px}
+.hud .chip{border-color:rgba(255,122,26,.4)}
+.ctl{font-family:var(--mono);font-size:11.5px;color:var(--dim);margin-top:24px}
+.ctl b{color:var(--yel)}
+</style>
+<section class="ahero">
+  <div class="tag">ORIGINS · UNDERGRADUATE RESEARCH</div>
+  <h1 class="glitch" data-text="DUSTY UNIVERSE">DUSTY UNIVERSE</h1>
+  <div class="sub">&gt; galaxy evolution · early universe · advisor: Prof. Min Yun</div>
+  <p>Before neurons, I chased galaxies. As an undergraduate with <b>Min Yun</b> at <b>UMass Amherst</b>, I studied <b>massive dusty star-forming galaxies</b> — extreme starbursts in the young universe, hidden behind their own dust.</p>
+  <div class="row hud">
+    <div class="chip">fleet = <span id="fleet">0</span></div>
+    <div class="chip">warp = <span id="warp">OFF</span></div>
+    <div class="chip">z_target = <span>≈ 2 – 6</span></div>
+  </div>
+  <div class="ctl"><b>click</b> to launch a ship · ships hunt your <b>cursor</b> · hold <b>SPACE</b> (or press the button) to warp</div>
+  <div class="row" style="margin-top:22px">
+    <button class="btn o" id="warpBtn" type="button">ENGAGE WARP</button>
+    <a class="btn m" href="index.html">← BACK TO NEURO</a>
+  </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:26px}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.two p{margin-bottom:14px;font-size:18.5px;color:#d6d0f2}
+.facts{display:grid;gap:14px}
+.fact{padding:20px 22px}
+.fact b{display:block;font-family:var(--disp);font-size:clamp(26px,3vw,36px);line-height:1.05;color:#fff;text-shadow:0 0 18px var(--org)}
+.fact span{font-size:16px;color:#c3bde3}
+</style>
+<section class="reveal">
+  <div class="tag">THE OBJECTS</div>
+  <h2>DUSTY STAR-FORMING GALAXIES</h2>
+  <div class="two">
+    <div class="panel">
+      <p>Some of the most violent star formation in cosmic history happens where optical telescopes see almost nothing. <em>Dusty star-forming galaxies (DSFGs)</em> are wrapped in so much dust that the ultraviolet light of their newborn stars is absorbed and re-emitted in the far-infrared and submillimeter.</p>
+      <p>The most massive ones are rare and hard to assemble so early in the universe — which is exactly what makes them valuable: they test how fast galaxies can grow, and link early starbursts to the massive "dead" galaxies we see later.</p>
+      <p>Min Yun's group studies how galaxies evolve by tracing their <em>gas content and star formation across cosmic time</em>, with millimeter facilities such as the Large Millimeter Telescope.</p>
+    </div>
+    <div class="facts">
+      <div class="panel fact"><b>&gt;1000 M☉/yr</b><span>star-formation rates in the most extreme DSFGs — the Milky Way makes about one solar mass per year</span></div>
+      <div class="panel fact"><b>INVISIBLE</b><span>in optical light; bright in the far-infrared and submillimeter, where heated dust glows</span></div>
+      <div class="panel fact"><b>~50%</b><span>of the universe's starlight energy is reprocessed by dust into infrared radiation</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.tl{position:relative;margin-top:16px;padding:46px 0 10px}
+.tl .axis{position:absolute;left:0;right:0;top:66px;height:4px;background:linear-gradient(90deg,#fff,#8a2bff 15%,#ff00e5 45%,#ff7a1a 75%,#00f6ff);box-shadow:0 0 18px #ff00e5}
+.ev{position:absolute;top:56px;transform:translateX(-50%);text-align:center;width:150px}
+.ev i{display:block;width:22px;height:22px;margin:0 auto;border-radius:50%;background:#000;border:3px solid var(--c);box-shadow:0 0 16px var(--c)}
+.ev.hi i{width:30px;height:30px;margin-top:-4px;background:var(--c);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 34px var(--c),0 0 60px var(--c)}}
+.ev b{display:block;font-family:var(--disp);font-size:13px;margin-top:12px;color:var(--c)}
+.ev span{display:block;font-size:14.5px;color:#c3bde3;line-height:1.3}
+.tl-wrap{overflow-x:auto;padding-bottom:10px}
+.tl{min-width:860px;height:210px}
+</style>
+<section class="reveal">
+  <div class="tag">WHEN</div>
+  <h2>COSMIC TIMELINE</h2>
+  <div class="tl-wrap"><div class="tl">
+    <div class="axis"></div>
+    <div class="ev" style="left:3%;--c:#fff"><i></i><b>BIG BANG</b><span>13.8 Gyr ago</span></div>
+    <div class="ev" style="left:20%;--c:#8a2bff"><i></i><b>FIRST GALAXIES</b><span>z ≳ 10 · cosmic dawn</span></div>
+    <div class="ev hi" style="left:40%;--c:#ff00e5"><i></i><b>EARLY DSFGs</b><span>z ≈ 4–6 · ~1 Gyr after the Big Bang</span></div>
+    <div class="ev hi" style="left:62%;--c:#ff7a1a"><i></i><b>COSMIC NOON</b><span>z ≈ 2 · peak of star formation</span></div>
+    <div class="ev" style="left:95%;--c:#00f6ff"><i></i><b>TODAY</b><span>z = 0 · Milky Way, ~1 M☉/yr</span></div>
+  </div></div>
+</section>
+
+<section class="reveal" style="min-height:30vh">
+  <div class="tag">WHY IT STILL MATTERS</div>
+  <h2>FROM GALAXIES TO NEURONS</h2>
+  <div class="panel"><p class="lead" style="max-width:none">Astrophysics taught me to infer hidden structure from limited, noisy observations — to reason about what a telescope's resolution, wavelength and sensitivity let you see. That instinct carried straight into neuroscience: what a recording's <em>sampling</em> and <em>scale</em> reveal about the circuit underneath.</p></div>
+</section>
+</main>
+
+<script src="assets/core.js"></script>
+<script>
+{
+const cv = document.getElementById('bg'), x = cv.getContext('2d');
+let W, H, d, stars = [], dust = [], ships = [], parts = [], warp = 0, warpOn = false;
+const mouse = {x:-1, y:-1, on:false};
+const COLS = ['#00f6ff','#ff00e5','#faff00','#2bff88','#ff7a1a','#b98bff'];
+function build(){
+  d = devicePixelRatio; W = cv.width = innerWidth*d; H = cv.height = innerHeight*d;
+  cv.style.width = innerWidth+'px'; cv.style.height = innerHeight+'px';
+  stars = Array.from({length:Math.floor(innerWidth*innerHeight/2600)}, () => ({x:Math.random()*W, y:Math.random()*H, z:Math.random()*.9+.1, tw:Math.random()*6}));
+  // dusty spiral galaxy particles
+  dust = Array.from({length:1400}, () => {
+    const arm = Math.floor(Math.random()*2), r = Math.pow(Math.random(),.7), th = arm*Math.PI + r*5.5 + (Math.random()-.5)*.55;
+    return {r, th, s:Math.random(), hot:Math.random() < .25};
+  });
+}
+build(); addEventListener('resize', build);
+
+class Ship{
+  constructor(px, py){
+    this.x = px ?? (Math.random()<.5 ? -40*d : W+40*d); this.y = py ?? Math.random()*H;
+    this.a = Math.random()*Math.PI*2; this.v = (2.2+Math.random()*1.6)*d; this.c = COLS[Math.floor(Math.random()*COLS.length)];
+    this.s = (0.8+Math.random()*.6)*d; this.turn = 0; this.seek = Math.random() < .5;
+  }
+  step(){
+    let want = this.a + (Math.random()-.5)*.25;
+    if (mouse.on && this.seek){ want = Math.atan2(mouse.y-this.y, mouse.x-this.x); }
+    let da = Math.atan2(Math.sin(want-this.a), Math.cos(want-this.a));
+    this.a += Math.max(-.06, Math.min(.06, da));
+    const sp = this.v*(1+warp*3);
+    this.x += Math.cos(this.a)*sp; this.y += Math.sin(this.a)*sp;
+    const m = 60*d;
+    if (this.x < -m) this.x = W+m; if (this.x > W+m) this.x = -m;
+    if (this.y < -m) this.y = H+m; if (this.y > H+m) this.y = -m;
+    // exhaust
+    for (let i=0;i<2;i++) parts.push({x:this.x-Math.cos(this.a)*14*this.s, y:this.y-Math.sin(this.a)*14*this.s,
+      vx:-Math.cos(this.a+(Math.random()-.5)*.5)*1.4*d, vy:-Math.sin(this.a+(Math.random()-.5)*.5)*1.4*d, l:1, c:this.c});
+  }
+  draw(){
+    const s = this.s;
+    x.save(); x.translate(this.x,this.y); x.rotate(this.a);
+    // flame
+    const f = 10+Math.random()*10+warp*30;
+    const g = x.createLinearGradient(-10*s,0,-(10+f)*s,0); g.addColorStop(0,'#fff'); g.addColorStop(.3,this.c); g.addColorStop(1,'transparent');
+    x.fillStyle = g; x.beginPath(); x.moveTo(-9*s,-4*s); x.lineTo(-(10+f)*s,0); x.lineTo(-9*s,4*s); x.fill();
+    // hull
+    x.shadowBlur = 18*d; x.shadowColor = this.c; x.strokeStyle = this.c; x.lineWidth = 1.8*d; x.fillStyle = 'rgba(5,3,15,.85)';
+    x.beginPath(); x.moveTo(16*s,0); x.lineTo(-6*s,-10*s); x.lineTo(-2*s,-3*s); x.lineTo(-10*s,-4*s); x.lineTo(-10*s,4*s); x.lineTo(-2*s,3*s); x.lineTo(-6*s,10*s); x.closePath(); x.fill(); x.stroke();
+    x.fillStyle = '#fff'; x.beginPath(); x.arc(5*s,0,2*s,0,7); x.fill();
+    x.restore(); x.shadowBlur = 0;
+  }
+}
+for (let i=0;i<7;i++) ships.push(new Ship(Math.random()*W, Math.random()*H));
+const fleet = () => document.getElementById('fleet').textContent = ships.length;
+fleet();
+
+addEventListener('mousemove', e => { mouse.x = e.clientX*d; mouse.y = e.clientY*d; mouse.on = true; });
+addEventListener('mouseleave', () => mouse.on = false);
+addEventListener('click', e => {
+  if (e.target.closest('a,button,.panel')) return;
+  const s = new Ship(e.clientX*d, e.clientY*d); s.seek = false; ships.push(s);
+  if (ships.length > 22) ships.shift(); fleet();
+  for (let i=0;i<30;i++){ const a = Math.random()*7; parts.push({x:s.x, y:s.y, vx:Math.cos(a)*3*d, vy:Math.sin(a)*3*d, l:1, c:s.c}); }
+});
+const setWarp = on => { warpOn = on; document.getElementById('warp').textContent = on ? 'ENGAGED' : 'OFF'; document.getElementById('warpBtn').textContent = on ? 'DISENGAGE' : 'ENGAGE WARP'; };
+addEventListener('keydown', e => { if (e.code === 'Space' && !e.repeat){ e.preventDefault(); setWarp(true); } });
+addEventListener('keyup', e => { if (e.code === 'Space') setWarp(false); });
+document.getElementById('warpBtn').onclick = () => setWarp(!warpOn);
+
+let t = 0;
+function frame(){
+  warp += ((warpOn?1:0) - warp)*.06;
+  x.fillStyle = `rgba(3,2,10,${.35 - warp*.25})`; x.fillRect(0,0,W,H);
+  // stars (parallax + warp streaks from centre)
+  const cx0 = W/2, cy0 = H/2;
+  stars.forEach(s => {
+    const dx = s.x-cx0, dy = s.y-cy0;
+    s.x += dx*warp*.03*s.z - .25*s.z*d; s.y += dy*warp*.03*s.z;
+    if (s.x < 0 || s.x > W || s.y < 0 || s.y > H){ s.x = warp > .2 ? cx0+(Math.random()-.5)*W*.2 : W; s.y = warp > .2 ? cy0+(Math.random()-.5)*H*.2 : Math.random()*H; }
+    const b = .45+.55*Math.abs(Math.sin(t/40+s.tw));
+    x.strokeStyle = x.fillStyle = `rgba(${s.z>.7?'255,220,200':'200,210,255'},${b*s.z})`;
+    if (warp > .05){ x.lineWidth = s.z*1.6*d; x.beginPath(); x.moveTo(s.x,s.y); x.lineTo(s.x-dx*warp*.05*s.z, s.y-dy*warp*.05*s.z); x.stroke(); }
+    else x.fillRect(s.x, s.y, s.z*1.8*d, s.z*1.8*d);
+  });
+  // dusty galaxy (right side, tilted)
+  const gx = W*.76, gy = H*.42, R = Math.min(W,H)*.3, rot = t*.0012;
+  const core = x.createRadialGradient(gx,gy,0,gx,gy,R*.5);
+  core.addColorStop(0,'rgba(255,230,190,.55)'); core.addColorStop(.3,'rgba(255,120,30,.18)'); core.addColorStop(1,'transparent');
+  x.fillStyle = core; x.beginPath(); x.arc(gx,gy,R*.5,0,7); x.fill();
+  dust.forEach(p => {
+    const th = p.th + rot*(1.6-p.r), rr = p.r*R;
+    const px = gx + Math.cos(th)*rr, py = gy + Math.sin(th)*rr*.42;
+    x.fillStyle = p.hot ? `rgba(255,${90+p.s*120|0},40,${.55*(1-p.r*.6)})` : `rgba(${150+p.s*80|0},60,255,${.35*(1-p.r*.5)})`;
+    x.fillRect(px, py, (p.hot?2.2:1.4)*d, (p.hot?2.2:1.4)*d);
+  });
+  // particles
+  parts = parts.filter(p => (p.l -= .03) > 0);
+  if (parts.length > 900) parts.splice(0, parts.length-900);
+  parts.forEach(p => { p.x += p.vx; p.y += p.vy; x.globalAlpha = p.l; x.fillStyle = p.c; x.fillRect(p.x, p.y, 2*d, 2*d); });
+  x.globalAlpha = 1;
+  ships.forEach(s => { s.step(); s.draw(); });
+  t++; if (!REDUCE) requestAnimationFrame(frame);
+}
+x.fillStyle = '#03020a'; x.fillRect(0,0,W,H);
+frame();
+}
+</script>
+</body>
+</html>

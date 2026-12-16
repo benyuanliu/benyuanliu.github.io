@@ -3,580 +3,203 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Benyuan Liu // Neural Scaling · Criticality · Brain Dynamics</title>
-<meta name="claude:search" content="A cyberpunk-styled personal academic homepage for a computational neuroscience researcher. Visitors browse research threads, an in-progress research pipeline with progress bars, and a filterable publication list. Neon cyan and magenta on a dark ground, with a live animated branching-network background that reacts to clicks.">
-<meta name="description" content="Benyuan Liu — computational neuroscience at Georgia Tech. Scaling laws in neural activity, criticality, neural coding, and statistical physics of epilepsy and Alzheimer's disease.">
+<title>Benyuan Liu // Neural Dynamics · Statistical Physics</title>
+<meta name="claude:search" content="Home page of a cyberpunk-styled personal academic website for a computational neuroscience researcher. Shows a profile photo in a holographic frame, research interests as an animated micro-to-macro pipeline, advisors, and neon cards linking to research, publications and an astrophysics page. Dark ground with cyan, magenta, violet and yellow neon and a live branching-network background.">
+<meta name="description" content="Benyuan Liu — Georgia Tech. Statistical physics, dynamics and field theory of neural networks; coarse-graining microscopic models to predict macroscopic brain signals.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=JetBrains+Mono:wght@300;400;600&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#05040d; --bg2:#0b0920; --panel:rgba(14,12,38,.72);
-  --cyan:#00f0ff; --mag:#ff2bd6; --yel:#f5ff3b; --lime:#39ff88; --red:#ff3860;
-  --txt:#d9e2ff; --dim:#7c86b8; --line:rgba(0,240,255,.22);
-  --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
-  --disp:'Orbitron','Rajdhani',sans-serif; --body:'Rajdhani',system-ui,sans-serif;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--txt);font-family:var(--body);font-size:18px;line-height:1.6;overflow-x:hidden}
-a{color:var(--cyan);text-decoration:none}
-a:hover{color:var(--mag)}
-::selection{background:var(--mag);color:#000}
-
-/* background layers */
-#net{position:fixed;inset:0;z-index:0;display:block}
-.grid{position:fixed;left:0;right:0;bottom:0;height:45vh;z-index:0;pointer-events:none;
-  background:
-   linear-gradient(transparent 0 96%,rgba(255,43,214,.35) 96%) 0 0/100% 40px,
-   linear-gradient(90deg,transparent 0 97%,rgba(255,43,214,.35) 97%) 0 0/60px 100%;
-  transform:perspective(420px) rotateX(62deg);transform-origin:bottom;
-  mask-image:linear-gradient(to top,rgba(0,0,0,.55),transparent 85%);
-  -webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.55),transparent 85%);
-  animation:gridmove 3s linear infinite}
-@keyframes gridmove{to{background-position:0 40px,0 0}}
-.scan{position:fixed;inset:0;z-index:50;pointer-events:none;
-  background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
-.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.75))}
-
-main,nav,footer{position:relative;z-index:2}
-
-/* nav */
-nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;
-  padding:14px 4vw;background:linear-gradient(rgba(5,4,13,.92),rgba(5,4,13,.55));backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.logo{font-family:var(--disp);font-weight:900;letter-spacing:.12em;color:var(--cyan);font-size:15px}
-.logo b{color:var(--mag)}
-nav ul{display:flex;gap:26px;list-style:none;font-family:var(--mono);font-size:13px}
-nav ul a{color:var(--dim);transition:.2s}
-nav ul a:hover,nav ul a.on{color:var(--cyan);text-shadow:0 0 8px var(--cyan)}
-nav ul a::before{content:'> ';color:var(--mag);opacity:0;transition:.2s}
-nav ul a:hover::before,nav ul a.on::before{opacity:1}
-@media(max-width:760px){nav ul{gap:12px;font-size:11px}.logo{font-size:12px}}
-
-section{min-height:60vh;padding:110px 6vw 70px;max-width:1240px;margin:0 auto}
-.tag{font-family:var(--mono);font-size:13px;color:var(--mag);letter-spacing:.2em;margin-bottom:10px}
-.tag::before{content:'// '}
-h2{font-family:var(--disp);font-size:clamp(28px,4vw,46px);letter-spacing:.06em;margin-bottom:34px;
-  background:linear-gradient(90deg,var(--cyan),var(--mag));-webkit-background-clip:text;background-clip:text;color:transparent}
-
-/* hero */
-#home{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:90px}
-.boot{font-family:var(--mono);font-size:13px;color:var(--lime);margin-bottom:22px;min-height:80px;white-space:pre-line;opacity:.85}
-.glitch{position:relative;font-family:var(--disp);font-weight:900;font-size:clamp(48px,10vw,128px);line-height:.95;letter-spacing:.03em;
-  color:#fff;text-shadow:0 0 18px rgba(0,240,255,.55),0 0 42px rgba(255,43,214,.35)}
-.glitch::before,.glitch::after{content:attr(data-text);position:absolute;inset:0;overflow:hidden}
-.glitch::before{color:var(--cyan);transform:translate(-3px,0);clip-path:inset(0 0 60% 0);animation:g1 3.2s infinite steps(1)}
-.glitch::after{color:var(--mag);transform:translate(3px,0);clip-path:inset(55% 0 0 0);animation:g2 2.7s infinite steps(1)}
-@keyframes g1{0%,88%,100%{transform:translate(0);opacity:0}89%{transform:translate(-6px,-2px);opacity:1;clip-path:inset(10% 0 70% 0)}92%{transform:translate(4px,1px);clip-path:inset(40% 0 30% 0);opacity:1}95%{opacity:0}}
-@keyframes g2{0%,82%,100%{transform:translate(0);opacity:0}83%{transform:translate(6px,2px);opacity:1;clip-path:inset(60% 0 10% 0)}86%{transform:translate(-5px,0);clip-path:inset(20% 0 55% 0);opacity:1}89%{opacity:0}}
-.cn{font-family:var(--mono);color:var(--mag);font-size:clamp(18px,2.4vw,26px);margin-top:8px;letter-spacing:.3em}
-.role{font-family:var(--mono);font-size:clamp(15px,2vw,21px);margin:26px 0 10px;color:var(--cyan)}
-.role .cur{display:inline-block;width:.6em;height:1.1em;background:var(--cyan);vertical-align:-3px;animation:blink 1s steps(1) infinite;margin-left:2px}
-@keyframes blink{50%{opacity:0}}
-.aff{color:var(--dim);font-size:19px;max-width:720px}
-.hud{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
-.chip{font-family:var(--mono);font-size:12px;border:1px solid var(--line);padding:9px 14px;background:var(--panel);
-  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
-.chip span{color:var(--yel)}
-.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
-.btn{font-family:var(--disp);font-size:13px;letter-spacing:.15em;padding:13px 24px;border:1px solid var(--cyan);color:var(--cyan);
-  position:relative;transition:.25s;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
-.btn:hover{background:var(--cyan);color:#000;box-shadow:0 0 24px var(--cyan)}
-.btn.m{border-color:var(--mag);color:var(--mag)}
-.btn.m:hover{background:var(--mag);color:#000;box-shadow:0 0 24px var(--mag)}
-.hint{position:absolute;bottom:26px;left:6vw;font-family:var(--mono);font-size:11px;color:var(--dim)}
-.hint b{color:var(--yel)}
-
-/* panels */
-.panel{background:var(--panel);border:1px solid var(--line);padding:28px 30px;position:relative;backdrop-filter:blur(6px);
-  clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px)}
-.panel::before{content:'';position:absolute;top:0;left:18px;width:70px;height:2px;background:var(--mag);box-shadow:0 0 10px var(--mag)}
-.about-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:28px}
-@media(max-width:860px){.about-grid{grid-template-columns:1fr}}
-.about-grid p{margin-bottom:14px;font-size:19px}
-.about-grid em{color:var(--yel);font-style:normal}
-.kv{font-family:var(--mono);font-size:13px}
-.kv div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed rgba(124,134,184,.25)}
-.kv div span:first-child{color:var(--dim)}
-.kv div span:last-child{text-align:right}
-
-/* research threads */
-.threads{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
-.thread{transition:transform .3s,box-shadow .3s}
-.thread:hover{transform:translateY(-6px);box-shadow:0 0 0 1px var(--cyan),0 0 30px rgba(0,240,255,.25)}
-.thread .id{font-family:var(--mono);font-size:12px;color:var(--mag)}
-.thread h3{font-family:var(--disp);font-size:19px;letter-spacing:.04em;margin:8px 0 12px;color:#fff}
-.thread p{color:#b9c3ea;font-size:17px}
-.thread canvas{width:100%;height:110px;margin-top:16px;display:block;border-top:1px solid var(--line)}
-
-/* pipeline */
-.pipe{display:flex;flex-direction:column;gap:22px}
-.job{display:grid;grid-template-columns:150px 1fr;gap:24px}
-@media(max-width:760px){.job{grid-template-columns:1fr}}
-.status{font-family:var(--mono);font-size:12px;letter-spacing:.1em}
-.status .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;animation:pulse 1.6s infinite}
-.s-live .dot{background:var(--lime);box-shadow:0 0 10px var(--lime)}
-.s-dev .dot{background:var(--yel);box-shadow:0 0 10px var(--yel)}
-.s-proto .dot{background:var(--mag);box-shadow:0 0 10px var(--mag)}
-@keyframes pulse{50%{opacity:.35}}
-.job h3{font-family:var(--disp);font-size:20px;color:#fff;margin-bottom:6px;letter-spacing:.03em}
-.job .meta{font-family:var(--mono);font-size:12.5px;color:var(--dim);margin-bottom:12px}
-.job .meta b{color:var(--cyan);font-weight:400}
-.job p{font-size:17.5px;color:#c4cdf0}
-.job ul{margin:10px 0 0 0;list-style:none;font-size:16.5px;color:#c4cdf0}
-.job ul li{padding-left:18px;position:relative;margin:4px 0}
-.job ul li::before{content:'▸';position:absolute;left:0;color:var(--mag)}
-.bar{height:6px;background:rgba(124,134,184,.2);margin-top:16px;position:relative;overflow:hidden}
-.bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--cyan),var(--mag));box-shadow:0 0 12px var(--mag);transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
-.bar-l{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--dim);margin-top:6px}
-.links{margin-top:14px;display:flex;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:13px}
-.links a::before{content:'['}.links a::after{content:']'}
-code.eq{font-family:var(--mono);color:var(--yel);font-size:.92em}
-
-/* publications */
-.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
-.filters button{font-family:var(--mono);font-size:12.5px;background:transparent;border:1px solid var(--line);color:var(--dim);padding:8px 14px;cursor:pointer;transition:.2s}
-.filters button.on,.filters button:hover{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 12px rgba(0,240,255,.3)}
-.search{flex:1;min-width:200px;font-family:var(--mono);font-size:13px;background:rgba(0,0,0,.4);border:1px solid var(--line);color:var(--txt);padding:8px 14px;outline:none}
-.search:focus{border-color:var(--mag);box-shadow:0 0 12px rgba(255,43,214,.3)}
-.pubs{display:flex;flex-direction:column;gap:14px}
-.pub{display:grid;grid-template-columns:70px 1fr auto;gap:18px;align-items:start;padding:20px 22px;border:1px solid var(--line);
-  background:var(--panel);transition:.25s;position:relative;overflow:hidden}
-.pub::after{content:'';position:absolute;top:0;left:-40%;width:30%;height:100%;background:linear-gradient(90deg,transparent,rgba(0,240,255,.12),transparent);transform:skewX(-20deg);transition:.6s}
-.pub:hover{border-color:var(--cyan);transform:translateX(6px)}
-.pub:hover::after{left:120%}
-.pub .yr{font-family:var(--disp);font-size:20px;color:var(--mag)}
-.pub h4{font-size:20px;font-weight:600;color:#fff;line-height:1.3;margin-bottom:5px}
-.pub .au{font-size:16px;color:var(--dim)}
-.pub .au .me{color:var(--cyan);font-weight:600}
-.pub .ve{font-family:var(--mono);font-size:12.5px;color:#a9b3dc;margin-top:4px}
-.badge{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;padding:4px 8px;border:1px solid;white-space:nowrap}
-.b-journal{color:var(--lime);border-color:var(--lime)}
-.b-preprint{color:var(--yel);border-color:var(--yel)}
-.b-talk{color:var(--mag);border-color:var(--mag)}
-.b-first{color:var(--cyan);border-color:var(--cyan);margin-top:6px;display:inline-block}
-.badges{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
-@media(max-width:700px){.pub{grid-template-columns:1fr}.badges{flex-direction:row;align-items:flex-start}}
-.count{font-family:var(--mono);font-size:12px;color:var(--dim);margin-top:16px}
-
-/* contact */
-.term{font-family:var(--mono);font-size:15px;background:rgba(0,0,0,.55);border:1px solid var(--line);padding:24px 26px;max-width:760px}
-.term .p{color:var(--lime)}
-.term .row{margin:6px 0}
-.term a{word-break:break-all}
-footer{text-align:center;padding:40px 20px 60px;font-family:var(--mono);font-size:12px;color:var(--dim)}
-footer b{color:var(--mag)}
-
-.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s}
-.reveal.in{opacity:1;transform:none}
-
-@media (prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important}
-  .reveal{opacity:1;transform:none}
-}
-</style>
+<link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
-<canvas id="net" aria-hidden="true"></canvas>
-<div class="grid"></div>
-<div class="vignette"></div>
-<div class="scan"></div>
-
-<nav>
-  <div class="logo">B<b>.</b>LIU<b>://</b>NEURO</div>
-  <ul>
-    <li><a href="#home">home</a></li>
-    <li><a href="#about">about</a></li>
-    <li><a href="#research">research</a></li>
-    <li><a href="#pipeline">pipeline</a></li>
-    <li><a href="#pubs">papers</a></li>
-    <li><a href="#contact">contact</a></li>
-  </ul>
-</nav>
+<body data-page="home">
+<canvas id="bg" data-bg="neural" aria-hidden="true"></canvas>
+<div class="aurora"></div><div class="grid"></div><div class="noise"></div><div class="scan"></div>
 
 <main>
-<!-- ============ HERO ============ -->
-<section id="home">
-  <div class="boot" id="boot"></div>
-  <h1 class="glitch" data-text="BENYUAN LIU">BENYUAN LIU</h1>
-  <div class="role"><span id="type"></span><span class="cur"></span></div>
-  <p class="aff">PhD researcher · Georgia Institute of Technology. I use statistical physics to ask why brains look the way they do — from scale-free population activity to the onset of seizures.</p>
-  <div class="hud">
-    <div class="chip">σ_branch = <span id="sigma">1.00</span></div>
-    <div class="chip">avalanche_size = <span id="aval">0</span></div>
-    <div class="chip">active_units = <span id="act">0</span></div>
-    <div class="chip">status = <span>ONLINE</span></div>
+<!-- ===== HERO ===== -->
+<style>
+.hero{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:5vw;align-items:center;padding-top:110px}
+@media(max-width:880px){.hero{grid-template-columns:1fr}.portrait{order:-1;max-width:300px}}
+.boot{font-family:var(--mono);font-size:13px;color:var(--lime);margin-bottom:20px;min-height:62px;white-space:pre-line;text-shadow:0 0 8px rgba(43,255,136,.5)}
+.hero .glitch{font-size:clamp(46px,8.4vw,116px)}
+.role{font-family:var(--mono);font-size:clamp(15px,1.9vw,21px);margin:24px 0 12px;color:var(--cyan);text-shadow:0 0 10px var(--cyan)}
+.aff{color:#b8c0ec;font-size:19px;max-width:640px}
+.aff b{color:#fff;font-weight:600}
+.hud{margin-top:30px}
+.cta{margin-top:30px}
+.hint{font-family:var(--mono);font-size:11.5px;color:var(--dim);margin-top:26px}
+.hint b{color:var(--yel)}
+/* portrait */
+.portrait{position:relative;width:100%;aspect-ratio:4/5;justify-self:center}
+.portrait .frame{position:absolute;inset:0;border-radius:6px;overflow:hidden;isolation:isolate;
+  clip-path:polygon(28px 0,100% 0,100% calc(100% - 28px),calc(100% - 28px) 100%,0 100%,0 28px)}
+.portrait .frame::before{content:'';position:absolute;inset:-50%;z-index:-1;background:conic-gradient(from var(--ang),var(--cyan),var(--vio),var(--mag),var(--yel),var(--cyan));animation:spin 5s linear infinite}
+.portrait .inner{position:absolute;inset:3px;background:#0a0620;clip-path:inherit;overflow:hidden}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.15) contrast(1.05)}
+.portrait .mono{position:absolute;inset:0;display:none;place-items:center;font-family:var(--disp);font-weight:900;font-size:clamp(70px,12vw,150px);
+  background:var(--holo);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:holo 4s linear infinite}
+.portrait.nophoto .mono{display:grid}
+.portrait.nophoto img{display:none}
+.portrait .tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,246,255,.12),transparent 40%,rgba(255,0,229,.22));mix-blend-mode:screen;pointer-events:none}
+.portrait .sweep{position:absolute;left:0;right:0;height:22%;background:linear-gradient(transparent,rgba(0,246,255,.35),transparent);animation:sweep 3.6s linear infinite;mix-blend-mode:screen}
+@keyframes sweep{from{top:-25%}to{top:105%}}
+.portrait .lbl{position:absolute;left:14px;bottom:12px;font-family:var(--mono);font-size:11px;color:var(--yel);text-shadow:0 0 8px #000}
+.portrait .corner{position:absolute;width:26px;height:26px;border:2px solid var(--yel);filter:drop-shadow(0 0 6px var(--yel))}
+.portrait .c1{top:-8px;right:-8px;border-left:0;border-bottom:0}.portrait .c2{bottom:-8px;left:-8px;border-right:0;border-top:0}
+</style>
+<section class="hero">
+  <div>
+    <div class="boot" id="boot"></div>
+    <h1 class="glitch" data-text="BENYUAN LIU">BENYUAN LIU</h1>
+    <div class="role"><span id="type"></span><span class="cur"></span></div>
+    <p class="aff">PhD researcher in physics at <b>Georgia Tech</b>, advised by <b>Audrey Sederberg</b>. Before neuroscience I studied the early universe — massive dusty star-forming galaxies — with <b>Min Yun</b>.</p>
+    <div class="row hud">
+      <div class="chip">σ_branch = <span id="sigma">1.00</span></div>
+      <div class="chip">avalanche = <span id="aval">0</span></div>
+      <div class="chip">active = <span id="act">0</span></div>
+    </div>
+    <div class="row cta">
+      <a class="btn" href="research.html">RESEARCH</a>
+      <a class="btn m" href="publications.html">PAPERS</a>
+      <a class="btn o" href="astro.html">ASTRO ✦</a>
+    </div>
+    <div class="hint">background = live branching network near criticality · <b>click empty space</b> to fire an avalanche · <b>[ ]</b> tune σ</div>
   </div>
-  <div class="cta">
-    <a class="btn" href="#pubs">VIEW PAPERS</a>
-    <a class="btn m" href="https://arxiv.org/abs/2612.23510" target="_blank" rel="noopener">NEW PREPRINT ↗</a>
-  </div>
-  <div class="hint">the background is a live branching network near criticality — <b>click anywhere</b> to trigger an avalanche · <b>[ ]</b> keys tune σ</div>
-</section>
-
-<!-- ============ ABOUT ============ -->
-<section id="about" class="reveal">
-  <div class="tag">01 / ABOUT</div>
-  <h2>SYSTEM PROFILE</h2>
-  <div class="about-grid">
-    <div class="panel">
-      <p>Neural recordings across species and brain regions show <em>power laws</em> — in avalanche sizes, in eigenvalue spectra, in how variance grows under coarse-graining. The exponents, though, vary widely. My work asks what that variation is telling us.</p>
-      <p>My answer so far: you don't need a finely tuned critical network. <em>Low-dimensional latent inputs</em> plus <em>heterogeneous firing rates</em> reproduce most reported exponents and explain how they shift across regions, behavioral states and clinical groups.</p>
-      <p>I'm now taking the same toolkit — linear response, statistical field theory, coarse-graining — to <em>brain disorders</em>: when linear descriptions break down before a seizure, and how microscopic circuit changes in Alzheimer's disease show up in EEG.</p>
-    </div>
-    <div class="panel kv">
-      <div><span>NAME</span><span>Benyuan Liu</span></div>
-      <div><span>NODE</span><span>Georgia Tech</span></div>
-      <div><span>GROUP</span><span>Sederberg Lab</span></div>
-      <div><span>FIELD</span><span>Computational neuroscience<br>Biological physics</span></div>
-      <div><span>METHODS</span><span>Stat. field theory · RG<br>Latent-variable models</span></div>
-      <div><span>DATA</span><span>Mouse visual cortex & hippocampus<br>Scalp / intracranial EEG</span></div>
-      <div><span>STATUS</span><span style="color:var(--lime)">● Open to postdoc conversations</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ RESEARCH ============ -->
-<section id="research" class="reveal">
-  <div class="tag">02 / RESEARCH</div>
-  <h2>ACTIVE THREADS</h2>
-  <div class="threads">
-    <div class="panel thread">
-      <div class="id">THREAD_01</div>
-      <h3>Scaling laws in neural activity</h3>
-      <p>Where do the many scaling exponents reported in the brain come from? Comparing critical networks with latent-variable models against large-scale recordings, and showing how sampling and measurement shape what we see.</p>
-      <canvas data-viz="powerlaw"></canvas>
-    </div>
-    <div class="panel thread">
-      <div class="id">THREAD_02</div>
-      <h3>Dimensionality of neural codes</h3>
-      <p>Power laws in eigenvalue spectra and nonlinear information-theoretic estimators that reveal how few dimensions visual neural codes actually use.</p>
-      <canvas data-viz="spectrum"></canvas>
-    </div>
-    <div class="panel thread">
-      <div class="id">THREAD_03</div>
-      <h3>Physics of brain disorders</h3>
-      <p>Epilepsy as a noise-driven loss of stability, and a micro-to-macro framework linking circuit parameters (E/I coupling, PV interneurons) to EEG, extended toward Alzheimer's disease.</p>
-      <canvas data-viz="seizure"></canvas>
-    </div>
+  <div class="portrait" id="portrait">
+    <div class="frame"><div class="inner">
+      <img id="photo" alt="Portrait of Benyuan Liu">
+      <div class="mono">BL</div>
+      <div class="tint"></div><div class="sweep"></div>
+      <div class="lbl">ID://BLIU398 · GATECH</div>
+    </div></div>
+    <div class="corner c1"></div><div class="corner c2"></div>
   </div>
 </section>
 
-<!-- ============ PIPELINE ============ -->
-<section id="pipeline" class="reveal">
-  <div class="tag">03 / IN PROGRESS</div>
-  <h2>RESEARCH PIPELINE</h2>
-  <div class="pipe">
-
-    <div class="panel job">
-      <div class="status s-live"><span class="dot"></span>PREPRINT LIVE</div>
-      <div>
-        <h3>A simple origin for diverse scaling laws in neural activity</h3>
-        <div class="meta"><b>B. Liu</b>, E. Abdelaleem, A. Sederberg · arXiv:2612.23510 [q-bio.NC] · Dec 2026</div>
-        <p>A critical network and a latent-variable model can both produce scaling, but they disagree on what shapes the exponents. In large recordings from mouse visual cortex and hippocampus, local and random sampling yield nearly the same exponents — the signature of shared inputs, not local interactions. Tuned to realistic firing-rate heterogeneity, the latent-variable model reproduces most reported exponents and accounts for differences across regions, behavioral states and clinical groups.</p>
-        <div class="bar"><i data-w="85"></i></div>
-        <div class="bar-l"><span>preprint ✓</span><span>journal submission → Nature Neuroscience · Jan 2027</span></div>
-        <div class="links"><a href="https://arxiv.org/abs/2612.23510" target="_blank" rel="noopener">arXiv</a><a href="https://arxiv.org/pdf/2612.23510" target="_blank" rel="noopener">PDF</a></div>
-      </div>
-    </div>
-
-    <div class="panel job">
-      <div class="status s-dev"><span class="dot"></span>MANUSCRIPT</div>
-      <div>
-        <h3>When linear response breaks down before a seizure</h3>
-        <div class="meta"><b>Epilepsy</b> · working title · manuscript in preparation</div>
-        <p>Linear models win prediction benchmarks on brain data — yet a linear model can't produce a seizure. Treating nonlinearity as a perturbation of linear response theory in a noise-driven saddle-node model resolves the paradox.</p>
-        <ul>
-          <li>All interictal statistics collapse onto one parameter, <code class="eq">ε = a²D/λ³</code></li>
-          <li>Nonlinearity is strong in the signal's distribution (skewness <code class="eq">γ = 2√ε</code>) but weak in prediction (gain ≤ <code class="eq">ε/8</code>), a fixed ratio of 32</li>
-          <li>Classical early-warning signals — variance, correlation time — turn non-monotonic close to onset</li>
-          <li>The asymptotic series (<code class="eq">~6ⁿn!</code>) encodes the barrier height for escape into seizure</li>
-          <li>Illustrated on scalp EEG (CHB-MIT); motivates intracranial tests</li>
-        </ul>
-        <div class="bar"><i data-w="60"></i></div>
-        <div class="bar-l"><span>theory ✓ · simulations ✓</span><span>intracranial validation →</span></div>
-      </div>
-    </div>
-
-    <div class="panel job">
-      <div class="status s-proto"><span class="dot"></span>IN DEVELOPMENT</div>
-      <div>
-        <h3>From microcircuits to macroscopic signals: a framework for brain disorders</h3>
-        <div class="meta"><b>Epilepsy → Alzheimer's disease</b> · theory in development</div>
-        <p>A field-theoretic bridge from microscopic network parameters to what EEG, LFP, calcium imaging and BOLD actually measure — each treated as an observation kernel on the same underlying circuit. Covariance feedback and finite-size fluctuations are kept explicitly, so two circuits with identical resting statistics can respond differently to a perturbation.</p>
-        <ul>
-          <li>One operator sets both the response to perturbations and the internal fluctuations — its near-singularity is a mathematical signature of approaching instability</li>
-          <li>Cell-type populations (PV, SST, VIP) enter as designable couplings, so Alzheimer's-related changes in interneuron function, synapse loss and E/I balance map onto concrete parameters</li>
-          <li>Goal: predict which microscopic changes look identical at rest but separate under stimulation — a route toward early detection from EEG</li>
-        </ul>
-        <div class="bar"><i data-w="35"></i></div>
-        <div class="bar-l"><span>framework ✓</span><span>instability analysis · AD mapping · data →</span></div>
-      </div>
-    </div>
-
+<!-- ===== INTERESTS ===== -->
+<style>
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:34px;position:relative}
+@media(max-width:820px){.flow{grid-template-columns:1fr 1fr;gap:18px}}
+@media(max-width:480px){.flow{grid-template-columns:1fr}}
+.stage{padding:22px 20px;position:relative}
+.stage .n{font-family:var(--mono);font-size:12px;color:var(--mag)}
+.stage h3{font-family:var(--disp);font-size:16px;letter-spacing:.06em;color:#fff;margin:6px 0 8px}
+.stage p{font-size:16px;color:#b8c0ec}
+.stage canvas{width:100%;height:80px;display:block;margin-top:10px}
+.arrow{position:absolute;right:-14px;top:50%;width:28px;height:2px;background:var(--yel);box-shadow:0 0 10px var(--yel);z-index:3}
+.arrow::after{content:'';position:absolute;right:-2px;top:-4px;border:5px solid transparent;border-left:8px solid var(--yel)}
+@media(max-width:820px){.arrow{display:none}}
+.stage:nth-child(1){background:rgba(0,246,255,.07)}.stage:nth-child(2){background:rgba(138,43,255,.1)}
+.stage:nth-child(3){background:rgba(255,0,229,.09)}.stage:nth-child(4){background:rgba(250,255,0,.06)}
+</style>
+<section class="reveal">
+  <div class="tag">RESEARCH INTERESTS</div>
+  <h2>MICRO → MACRO</h2>
+  <p class="lead">I use <em>statistical physics</em>, <em>dynamical systems</em> and <em>field theory</em> to describe the dynamics of microscopic neural networks — then <em>coarse-grain</em> the models we trust to predict the macroscopic signals we actually record, from neural scaling laws to EEG.</p>
+  <div class="flow">
+    <div class="stage"><div class="n">01</div><h3>MICROSCOPIC NETWORK</h3><p>Neurons, cell types and couplings — E/I balance, PV interneurons, latent inputs.</p><canvas data-mini="net"></canvas><div class="arrow"></div></div>
+    <div class="stage"><div class="n">02</div><h3>FIELD THEORY</h3><p>Dynamics, fluctuations and response from statistical field theory and linear response.</p><canvas data-mini="field"></canvas><div class="arrow"></div></div>
+    <div class="stage"><div class="n">03</div><h3>COARSE-GRAINING</h3><p>Renormalization-style coarse-graining keeps what survives across scales.</p><canvas data-mini="rg"></canvas><div class="arrow"></div></div>
+    <div class="stage"><div class="n">04</div><h3>MACRO OBSERVABLES</h3><p>Scaling exponents, spectra, EEG / LFP — and how they change in epilepsy and Alzheimer's.</p><canvas data-mini="eeg"></canvas></div>
   </div>
 </section>
 
-<!-- ============ PUBLICATIONS ============ -->
-<section id="pubs" class="reveal">
-  <div class="tag">04 / OUTPUT</div>
-  <h2>PUBLICATIONS</h2>
-  <div class="filters">
-    <button class="on" data-f="all">ALL</button>
-    <button data-f="first">FIRST-AUTHOR</button>
-    <button data-f="journal">JOURNAL</button>
-    <button data-f="preprint">PREPRINT</button>
-    <button data-f="talk">CONFERENCE</button>
-    <input class="search" id="q" placeholder="grep title / author ..." aria-label="Search publications">
+<!-- ===== GATEWAYS ===== -->
+<style>
+.gates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:22px}
+.gate{display:block;color:var(--txt);transition:transform .3s}
+.gate:hover{transform:translateY(-6px);color:var(--txt)}
+.gate .k{font-family:var(--mono);font-size:12px;color:var(--mag)}
+.gate h3{font-family:var(--disp);font-size:22px;margin:8px 0 10px;color:#fff;letter-spacing:.04em}
+.gate p{color:#b8c0ec;font-size:17px}
+.gate .go{font-family:var(--mono);font-size:13px;color:var(--cyan);margin-top:14px}
+.gate.astro h3{color:var(--org);text-shadow:0 0 14px rgba(255,122,26,.6)}
+.gate.astro .go{color:var(--org)}
+.new{display:inline-block;font-family:var(--mono);font-size:10.5px;color:#000;background:var(--yel);padding:2px 7px;margin-left:8px;box-shadow:0 0 12px var(--yel);vertical-align:3px}
+</style>
+<section class="reveal">
+  <div class="tag">NAVIGATE</div>
+  <h2>ACCESS POINTS</h2>
+  <div class="gates">
+    <a class="panel gate" href="research.html"><div class="k">/research</div><h3>NEURAL DYNAMICS</h3><p>Scaling laws, criticality vs. latent variables, and the physics of epilepsy and Alzheimer's disease — including what's in the pipeline.</p><div class="go">enter →</div></a>
+    <a class="panel gate" href="publications.html"><div class="k">/papers</div><h3>PUBLICATIONS<span class="new">NEW</span></h3><p>All papers and talks, filterable. Newest: <i>A simple origin for diverse scaling laws in neural activity</i> (arXiv 2612.23510).</p><div class="go">enter →</div></a>
+    <a class="panel gate astro" href="astro.html"><div class="k">/astro</div><h3>ORIGINS: ASTROPHYSICS</h3><p>Undergraduate research with Min Yun on massive dusty star-forming galaxies in the early universe. Spaceships included.</p><div class="go">launch →</div></a>
   </div>
-  <div class="pubs" id="publist"></div>
-  <div class="count" id="count"></div>
-  <div class="links" style="margin-top:22px"><a id="scholar" href="#" target="_blank" rel="noopener">Google Scholar profile</a></div>
 </section>
 
-<!-- ============ CONTACT ============ -->
-<section id="contact" class="reveal" style="min-height:40vh">
-  <div class="tag">05 / CONTACT</div>
+<!-- ===== CONTACT ===== -->
+<style>
+.term{font-family:var(--mono);font-size:15px;background:rgba(0,0,0,.6);padding:26px 28px;max-width:780px}
+.term .p{color:var(--lime);text-shadow:0 0 8px rgba(43,255,136,.5)}
+.term div{margin:6px 0}
+.term a{word-break:break-all}
+</style>
+<section class="reveal" id="contact">
+  <div class="tag">CONTACT</div>
   <h2>OPEN A CHANNEL</h2>
-  <div class="term">
-    <div class="row"><span class="p">benyuan@gatech:~$</span> whoami</div>
-    <div class="row">Benyuan Liu — neural scaling · criticality · brain dynamics</div>
-    <div class="row"><span class="p">benyuan@gatech:~$</span> cat contact.txt</div>
-    <div class="row">email&nbsp;&nbsp;&nbsp;→ <a id="email" href="#">your-email@gatech.edu</a></div>
-    <div class="row">scholar → <a id="scholar2" href="#" target="_blank" rel="noopener">Google Scholar</a></div>
-    <div class="row">github&nbsp;&nbsp;→ <a id="github" href="#" target="_blank" rel="noopener">github.com/your-username</a></div>
-    <div class="row">cv&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ <a id="cv" href="#">cv.pdf</a></div>
-    <div class="row"><span class="p">benyuan@gatech:~$</span> <span class="cur" style="display:inline-block;width:.6em;height:1em;background:var(--lime);vertical-align:-2px;animation:blink 1s steps(1) infinite"></span></div>
+  <div class="panel term">
+    <div><span class="p">bliu398@gatech:~$</span> whoami</div>
+    <div>Benyuan Liu — neural dynamics · statistical physics · (ex-)astrophysics</div>
+    <div><span class="p">bliu398@gatech:~$</span> cat contact.txt</div>
+    <div>email&nbsp;&nbsp;&nbsp;→ <a data-cfg="email" href="mailto:bliu398@gatech.edu">bliu398@gatech.edu</a></div>
+    <div>scholar → <a data-cfg="scholar" href="#" target="_blank" rel="noopener">Google Scholar</a></div>
+    <div>github&nbsp;&nbsp;→ <a data-cfg="github" href="https://github.com/benyuanliu" target="_blank" rel="noopener">github.com/benyuanliu</a></div>
+    <div><span class="p">bliu398@gatech:~$</span> <span class="cur" style="color:var(--lime)"></span></div>
   </div>
 </section>
 </main>
 
-<footer>© <span id="yr"></span> Benyuan Liu · built with <b>♥</b> and a branching process at σ ≈ 1</footer>
-
+<script src="assets/core.js"></script>
 <script>
-/* ======================== EDIT HERE ======================== */
-const CONFIG = {
-  email:   "your-email@gatech.edu",                       // ← replace
-  scholar: "https://scholar.google.com/citations?user=XXXX", // ← paste your profile link
-  github:  "https://github.com/benyuanliu",             // ← replace
-  cv:      "cv.pdf"                                         // ← drop cv.pdf next to index.html
-};
-const ME = /\b(B(enyuan)? Liu)\b/;
-const PUBS = [
-  { y:2026, t:"A simple origin for diverse scaling laws in neural activity",
-    a:"B Liu, E Abdelaleem, A Sederberg", v:"arXiv:2612.23510 [q-bio.NC]", type:"preprint", first:true,
-    url:"https://arxiv.org/abs/2612.23510" },
-  { y:2026, t:"Power Laws in Empirical Eigenvalue Spectra",
-    a:"B Liu, YY Chen, MS Li, VT Morgan, E Abdelaleem, A Sederberg", v:"Entropy 28 (4), 418", type:"journal", first:true },
-  { y:2026, t:"Repertoire of scaling exponents across brain areas captured by a simple latent variable model",
-    a:"B Liu, E Abdelaleem, AJ Sederberg", v:"APS Global Physics Summit 2026", type:"talk", first:true },
-  { y:2026, t:"Measurement effects on critical scaling in neural systems",
-    a:"MS Li, B Liu, KW Van Antwerp, E Abdelaleem, AJ Sederberg", v:"Frontiers in Computational Neuroscience 19, 1724190", type:"journal" },
-  { y:2026, t:"A Nonlinear Information-Theoretic Approach Reveals the Low Dimensionality of Visual Neural Codes",
-    a:"E Abdelaleem, L Wood, B Liu, MS Li, YY Chen, SN Sponberg, …", v:"APS Global Physics Summit 2026", type:"talk" },
-  { y:2026, t:"AI4Sci-Bench: End-To-End Science Tasks for AI Agents",
-    a:"G Luo, W Luo, Y Wang, R Duan, Z Yu, L Liang, J Liu, C Yang, X An, …", v:"arXiv:2612.13502", type:"preprint",
-    url:"https://arxiv.org/abs/2612.13502" }
-];
-/* =========================================================== */
+{
+// photo with monogram fallback
+const pf = document.getElementById('portrait'), img = document.getElementById('photo');
+img.onerror = () => pf.classList.add('nophoto');
+img.src = CONFIG.photo;
 
-const $ = s => document.querySelector(s);
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-$('#yr').textContent = new Date().getFullYear();
-['scholar','scholar2'].forEach(id => $('#'+id).href = CONFIG.scholar);
-$('#github').href = CONFIG.github; $('#github').textContent = CONFIG.github.replace('https://','');
-$('#email').href = 'mailto:' + CONFIG.email; $('#email').textContent = CONFIG.email;
-$('#cv').href = CONFIG.cv;
+// boot + typewriter
+const lines = ["[ OK ] mounting cortex.dat ........ 2,048 units","[ OK ] coarse-graining ............ k → k/2","[ OK ] macroscopic observables ..... locked"];
+(async () => { const el = document.getElementById('boot');
+  for (const l of lines){ for (const ch of l){ el.textContent += ch; if (!REDUCE) await new Promise(r=>setTimeout(r,8)); } el.textContent += "\n"; } })();
+const roles = ["statistical physics of neural networks","field theory → brain signals","scaling laws in neural activity","seizure onset as a loss of stability","circuits → EEG in Alzheimer's","(formerly) dusty galaxies at high z"];
+(function(){ const el = document.getElementById('type'); let i=0,j=0,del=false;
+  if (REDUCE){ el.textContent = '> '+roles[0]; return; }
+  (function tick(){ const w = roles[i]; el.textContent = '> '+w.slice(0,j);
+    if (!del && j===w.length){ del=true; return setTimeout(tick,1600); }
+    if (del && j===0){ del=false; i=(i+1)%roles.length; }
+    j += del?-1:1; setTimeout(tick, del?20:50); })(); })();
 
-/* ---------- boot sequence + typewriter ---------- */
-const bootLines = ["[ OK ] loading cortex.dat ........ 2,048 units","[ OK ] estimating exponents ....... α, β, μ","[ OK ] latent inputs detected ...... d ≪ N"];
-(async () => {
-  const el = $('#boot');
-  for (const l of bootLines) {
-    for (const ch of l) { el.textContent += ch; if (!reduce) await new Promise(r => setTimeout(r, 9)); }
-    el.textContent += "\n";
-  }
-})();
-const roles = ["scaling laws in neural activity","criticality vs. latent variables","dimensionality of neural codes","statistical physics of seizures","micro → macro: circuits to EEG"];
-(function typer(){
-  const el = $('#type'); let i = 0, j = 0, del = false;
-  if (reduce){ el.textContent = roles[0]; return; }
-  (function tick(){
-    const w = roles[i];
-    el.textContent = '> ' + w.slice(0, j);
-    if (!del && j === w.length){ del = true; return setTimeout(tick, 1700); }
-    if (del && j === 0){ del = false; i = (i + 1) % roles.length; }
-    j += del ? -1 : 1;
-    setTimeout(tick, del ? 22 : 55);
-  })();
-})();
-
-/* ---------- background: branching network near criticality ---------- */
-(function(){
-  const cv = $('#net'), cx = cv.getContext('2d');
-  let W, H, nodes = [], sigma = 1.0, aval = 0, lastAval = 0;
-  const K = 4;
-  function build(){
-    W = cv.width = innerWidth * devicePixelRatio; H = cv.height = innerHeight * devicePixelRatio;
-    cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px';
-    const n = Math.min(260, Math.floor(innerWidth * innerHeight / 6500));
-    nodes = Array.from({length:n}, () => ({x:Math.random()*W, y:Math.random()*H, vx:(Math.random()-.5)*.15, vy:(Math.random()-.5)*.15, a:0, next:0, glow:0, nb:[]}));
-    nodes.forEach(p => {
-      p.nb = nodes.map((q,k)=>[k,(p.x-q.x)**2+(p.y-q.y)**2]).sort((a,b)=>a[1]-b[1]).slice(1,K+1).map(d=>d[0]);
-    });
-  }
-  build(); addEventListener('resize', build);
-  function seed(i){ nodes[i].a = 1; nodes[i].glow = 1; }
-  cv.parentElement.addEventListener('click', e => {
-    if (e.target.closest('a,button,input')) return;
-    const x = e.clientX*devicePixelRatio, y = e.clientY*devicePixelRatio;
-    let best = 0, bd = 1e18;
-    nodes.forEach((p,i)=>{ const d=(p.x-x)**2+(p.y-y)**2; if(d<bd){bd=d;best=i;} });
-    seed(best); aval = 0;
-  });
-  addEventListener('keydown', e => {
-    if (e.target.tagName === 'INPUT') return;
-    if (e.key === ']') sigma = Math.min(1.3, sigma + .05);
-    if (e.key === '[') sigma = Math.max(.5, sigma - .05);
-    $('#sigma').textContent = sigma.toFixed(2);
-  });
-  let t = 0;
-  function step(){
-    // branching dynamics every few frames
-    if (t % 5 === 0){
-      let active = 0;
-      nodes.forEach(p => p.next = 0);
-      nodes.forEach(p => { if (p.a){ p.nb.forEach(k => { if (Math.random() < sigma / K) nodes[k].next = 1; }); } });
-      nodes.forEach(p => { p.a = p.next; if (p.a){ p.glow = 1; active++; } });
-      aval += active;
-      if (active === 0){
-        if (aval > 0){ lastAval = aval; $('#aval').textContent = lastAval; }
-        aval = 0;
-        if (Math.random() < .25) seed(Math.floor(Math.random()*nodes.length));
-      }
-      $('#act').textContent = active;
-      if (active > nodes.length * .5) nodes.forEach(p => p.a = 0); // runaway guard (a "seizure")
-    }
-    t++;
-  }
-  function draw(){
-    cx.clearRect(0,0,W,H);
-    const dpr = devicePixelRatio;
-    nodes.forEach(p => {
-      p.x += p.vx; p.y += p.vy;
-      if (p.x<0||p.x>W) p.vx*=-1; if (p.y<0||p.y>H) p.vy*=-1;
-      p.nb.forEach(k => {
-        const q = nodes[k], g = Math.max(p.glow, q.glow);
-        cx.strokeStyle = g > .05 ? `rgba(255,43,214,${.15+.6*g})` : 'rgba(0,240,255,.07)';
-        cx.lineWidth = (g > .05 ? 1.4 : .6) * dpr;
-        cx.beginPath(); cx.moveTo(p.x,p.y); cx.lineTo(q.x,q.y); cx.stroke();
-      });
-    });
-    nodes.forEach(p => {
-      const r = (1.6 + p.glow*4) * dpr;
-      if (p.glow > .05){ cx.shadowBlur = 18*dpr; cx.shadowColor = '#00f0ff'; }
-      cx.fillStyle = p.glow > .05 ? `rgba(${Math.round(0+255*(1-p.glow))},240,255,${.5+.5*p.glow})` : 'rgba(124,134,184,.55)';
-      cx.beginPath(); cx.arc(p.x,p.y,r,0,7); cx.fill(); cx.shadowBlur = 0;
-      p.glow *= .93;
-    });
-  }
-  (function loop(){ step(); draw(); if (!reduce) requestAnimationFrame(loop); })();
-})();
-
-/* ---------- small thread visualizations ---------- */
-function mini(c){
-  const kind = c.dataset.viz, cx = c.getContext('2d');
+// mini canvases in the micro → macro flow
+document.querySelectorAll('canvas[data-mini]').forEach(c => {
+  const k = c.dataset.mini, x = c.getContext('2d'); let t = 0;
   const fit = () => { c.width = c.clientWidth*devicePixelRatio; c.height = c.clientHeight*devicePixelRatio; };
   fit(); addEventListener('resize', fit);
-  let t = 0;
+  const pts = Array.from({length:18}, () => [Math.random(), Math.random(), Math.random()*6]);
   (function f(){
-    const W = c.width, H = c.height, d = devicePixelRatio; cx.clearRect(0,0,W,H);
-    cx.lineWidth = 1.5*d; cx.font = `${10*d}px JetBrains Mono, monospace`;
-    if (kind === 'powerlaw'){
-      // log-log variance vs cluster size, slope oscillates through reported range
-      const slope = 1.35 + .3*Math.sin(t/90);
-      cx.strokeStyle = 'rgba(124,134,184,.3)'; cx.beginPath(); cx.moveTo(10*d,H-10*d); cx.lineTo(W-10*d,10*d); cx.stroke();
-      cx.fillStyle = '#00f0ff';
-      for (let i=0;i<14;i++){
-        const x = i/13, y = Math.min(1, x*slope/1.7) + (Math.sin(i*7.1+t/40)*.03);
-        cx.beginPath(); cx.arc(10*d + x*(W-20*d), H-10*d - y*(H-20*d), 3*d, 0, 7); cx.fill();
-      }
-      cx.fillStyle = '#ff2bd6'; cx.fillText(`log var ~ ${slope.toFixed(2)} · log K`, 12*d, 16*d);
-    } else if (kind === 'spectrum'){
-      const mu = 1 + .25*Math.sin(t/80);
-      cx.strokeStyle = '#ff2bd6'; cx.beginPath();
-      for (let i=1;i<=60;i++){
-        const x = Math.log(i)/Math.log(60), y = (-mu*Math.log(i))/(mu*Math.log(60));
-        const px = 10*d + x*(W-20*d), py = 14*d + (-y)*(H-28*d);
-        i===1 ? cx.moveTo(px,py) : cx.lineTo(px,py);
-      }
-      cx.stroke();
-      cx.fillStyle = '#00f0ff'; cx.fillText(`λ_k ∝ k^-${mu.toFixed(2)}`, W-110*d, 16*d);
+    const W = c.width, H = c.height, d = devicePixelRatio; x.clearRect(0,0,W,H);
+    if (k === 'net'){
+      pts.forEach((p,i) => pts.forEach((q,j) => { if (j>i && Math.hypot(p[0]-q[0],p[1]-q[1])<.32){
+        x.strokeStyle = 'rgba(0,246,255,.35)'; x.lineWidth = d; x.beginPath(); x.moveTo(p[0]*W,p[1]*H); x.lineTo(q[0]*W,q[1]*H); x.stroke(); } }));
+      pts.forEach(p => { const on = Math.sin(t/12+p[2]*3) > .85; x.fillStyle = on ? '#ff00e5' : '#00f6ff';
+        x.shadowBlur = on ? 14*d : 0; x.shadowColor = '#ff00e5'; x.beginPath(); x.arc(p[0]*W,p[1]*H,(on?4:2.2)*d,0,7); x.fill(); x.shadowBlur = 0; });
+    } else if (k === 'field'){
+      for (let r=0;r<5;r++){ x.strokeStyle = `hsla(${270+r*18},100%,65%,.8)`; x.lineWidth = 1.5*d; x.beginPath();
+        for (let i=0;i<=60;i++){ const u=i/60; x.lineTo(u*W, H/2 + Math.sin(u*9+t/18+r)*H*.12*(1+r*.25)*Math.cos(t/60+r)); } x.stroke(); }
+    } else if (k === 'rg'){
+      const lv = Math.floor(t/50)%4, n = 16>>lv;
+      for (let i=0;i<n;i++) for (let j=0;j<Math.max(2,n/2);j++){
+        const v = .5+.5*Math.sin(i*1.7+j*2.3+t/30); x.fillStyle = `rgba(255,0,229,${.15+.75*v})`;
+        const cw = W/n, ch = H/Math.max(2,n/2); x.fillRect(i*cw+1,j*ch+1,cw-2,ch-2); }
+      x.fillStyle = '#faff00'; x.font = `${10*d}px JetBrains Mono, monospace`; x.fillText(`k = ${2**lv}`, 6*d, 12*d);
     } else {
-      // noise-driven saddle-node: x' = -λx + a x² + noise, escape -> seizure burst
-      if (!c.s) c.s = {x:0, buf:[], lam:1};
-      const s = c.s;
-      for (let k=0;k<3;k++){
-        s.lam = .55 + .45*Math.cos(t/220);
-        s.x += (-s.lam*s.x + .9*s.x*s.x)*.05 + Math.sqrt(.05)*.32*(Math.random()*2-1)*1.7;
-        if (s.x > 1.6) s.x = -0.2 - Math.random()*.2;
-        s.buf.push(s.x); if (s.buf.length > 240) s.buf.shift();
-      }
-      cx.beginPath();
-      s.buf.forEach((v,i)=>{
-        const px = i/240*W, py = H/2 - v*H*.28;
-        i ? cx.lineTo(px,py) : cx.moveTo(px,py);
-      });
-      cx.strokeStyle = '#39ff88'; cx.stroke();
-      const eps = (.81*.05/Math.pow(s.lam,3));
-      cx.fillStyle = eps > .2 ? '#ff3860' : '#f5ff3b';
-      cx.fillText(`ε = ${eps.toFixed(3)}  ${eps>.2?'▲ NONLINEAR':''}`, 12*d, 16*d);
+      x.strokeStyle = '#faff00'; x.lineWidth = 1.6*d; x.shadowBlur = 8*d; x.shadowColor = '#faff00'; x.beginPath();
+      for (let i=0;i<=120;i++){ const u=i/120, s=t/14+u*30;
+        x.lineTo(u*W, H/2 + (Math.sin(s)*.5 + Math.sin(s*.37)*.6 + Math.sin(s*2.3)*.2)*H*.18); }
+      x.stroke(); x.shadowBlur = 0;
     }
-    t++; if (!reduce) requestAnimationFrame(f);
+    t++; if (!REDUCE) requestAnimationFrame(f);
   })();
-}
-document.querySelectorAll('canvas[data-viz]').forEach(mini);
-
-/* ---------- publications ---------- */
-let filter = 'all';
-function renderPubs(){
-  const q = $('#q').value.toLowerCase();
-  const list = PUBS.filter(p =>
-    (filter==='all' || (filter==='first' ? p.first : p.type===filter)) &&
-    (p.t + ' ' + p.a + ' ' + p.v).toLowerCase().includes(q));
-  const label = {journal:'JOURNAL', preprint:'PREPRINT', talk:'CONFERENCE'};
-  $('#publist').innerHTML = list.map(p => {
-    const link = p.url || ('https://scholar.google.com/scholar?q=' + encodeURIComponent('"' + p.t + '"'));
-    return `<article class="pub">
-      <div class="yr">${p.y}</div>
-      <div><h4><a href="${link}" target="_blank" rel="noopener" style="color:inherit">${p.t}</a></h4>
-        <div class="au">${p.a.replace(ME, '<span class="me">$1</span>')}</div>
-        <div class="ve">${p.v}</div></div>
-      <div class="badges"><span class="badge b-${p.type}">${label[p.type]}</span>${p.first?'<span class="badge b-first">1ST AUTHOR</span>':''}</div>
-    </article>`;
-  }).join('');
-  $('#count').textContent = `> ${list.length} / ${PUBS.length} records`;
-}
-document.querySelectorAll('.filters button').forEach(b => b.onclick = () => {
-  document.querySelectorAll('.filters button').forEach(x => x.classList.remove('on'));
-  b.classList.add('on'); filter = b.dataset.f; renderPubs();
 });
-$('#q').oninput = renderPubs;
-renderPubs();
-
-/* ---------- scroll reveal + nav highlight + progress bars ---------- */
-const io = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting){
-    e.target.classList.add('in');
-    e.target.querySelectorAll('.bar i').forEach(b => b.style.width = b.dataset.w + '%');
-  }
-}), {threshold:.12});
-document.querySelectorAll('.reveal').forEach(s => io.observe(s));
-const navIO = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting){
-    document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
-  }
-}), {threshold:.4});
-document.querySelectorAll('section').forEach(s => navIO.observe(s));
+}
 </script>
 </body>
 </html>
