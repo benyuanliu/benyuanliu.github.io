@@ -47,6 +47,7 @@ main,footer,.nav{position:relative;z-index:2}
 .nav ul a:hover{color:var(--cyan);text-shadow:0 0 10px var(--cyan)}
 .nav ul a.on{color:#000;background:var(--cyan);box-shadow:0 0 18px var(--cyan),0 0 40px rgba(0,246,255,.35)}
 .nav ul a.astro.on{background:var(--org);box-shadow:0 0 18px var(--org)}
+.nav ul a.about.on{background:#ffc861;box-shadow:0 0 18px #ffc861}
 @keyframes holo{to{background-position:200% 0}}
 
 /* ---------- layout ---------- */

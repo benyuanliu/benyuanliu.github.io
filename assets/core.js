@@ -11,13 +11,13 @@ const CONFIG = {
 
 {
 const page = document.body.dataset.page;
-const pages = [["index.html","home","home"],["research.html","research","research"],["publications.html","papers","papers"],["astro.html","astro","astro ✦"]];
+const pages = [["index.html","home","home"],["research.html","research","research"],["publications.html","papers","papers"],["astro.html","astro","astro ✦"],["about.html","about","about ☸"]];
 
 // nav
 const nav = document.createElement('nav');
 nav.className = 'nav';
 nav.innerHTML = `<a class="logo" href="index.html">B.LIU://NEURO</a><ul>${
-  pages.map(([h,k,l]) => `<li><a href="${h}" class="${k==='astro'?'astro ':''}${k===page?'on':''}">${l}</a></li>`).join('')}</ul>`;
+  pages.map(([h,k,l]) => `<li><a href="${h}" class="${k==='astro'||k==='about'?k+' ':''}${k===page?'on':''}">${l}</a></li>`).join('')}</ul>`;
 document.body.prepend(nav);
 
 // footer
