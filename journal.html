@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Journal // Benyuan Liu</title>
+<meta name="claude:search" content="Journal page of a cyberpunk personal academic website: a logbook of study logs, notes and reflections on Buddhism from a theoretical physics student's view. Filterable board tabs, searchable entry cards with rendered math, photo thumbnails that open in a lightbox and PDF attachments with inline preview; some entries open only with a password. Neon cyan, magenta and gold on a dark ground.">
+<meta name="description" content="Benyuan Liu's journal: study logs, notes, and learning Buddhism as a theoretical physics student.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=JetBrains+Mono:wght@300;400;600&family=Rajdhani:wght@400;500;600&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="journal">
+<canvas id="bg" data-bg="neural" aria-hidden="true"></canvas>
+<div class="aurora"></div><div class="grid"></div><div class="noise"></div><div class="scan"></div>
+
+<main>
+<style>
+.jhead{padding-bottom:20px}
+.boards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin:28px 0 18px}
+.board{all:unset;box-sizing:border-box;cursor:pointer;padding:16px 18px;border:1px solid var(--line);background:rgba(0,0,0,.4);transition:.2s;min-height:44px}
+.board:focus-visible{outline:2px solid var(--yel)}
+.board b{display:block;font-family:var(--disp);font-size:14px;letter-spacing:.08em;color:#fff}
+.board .zh{font-family:'Noto Serif SC',serif;font-size:17px;color:var(--c)}
+.board .n{float:right;font-family:var(--mono);font-size:12px;color:var(--dim)}
+.board.on{border-color:var(--c);box-shadow:0 0 18px color-mix(in srgb,var(--c) 45%,transparent),inset 0 0 0 1px var(--c);background:color-mix(in srgb,var(--c) 9%,transparent)}
+.bdesc{font-size:17px;color:#c9d0f5;min-height:26px}
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 26px}
+.search{flex:1;min-width:200px;font-family:var(--mono);font-size:16px;background:rgba(0,0,0,.5);border:1px solid var(--line);color:var(--txt);padding:10px 14px;outline:none;min-height:44px}
+.search:focus{border-color:var(--mag);box-shadow:0 0 16px rgba(255,0,229,.4)}
+.unlock{display:none;gap:8px;flex-wrap:wrap;align-items:center}
+.unlock.show{display:flex}
+.unlock input{font-family:var(--mono);font-size:16px;background:rgba(0,0,0,.5);border:1px solid rgba(255,200,97,.45);color:#fff;padding:10px 12px;min-height:44px;width:200px;outline:none}
+.unlock button,.mini{font-family:var(--disp);font-size:12px;letter-spacing:.12em;border:1.5px solid #ffc861;color:#ffc861;background:rgba(255,200,97,.08);padding:0 16px;min-height:44px;cursor:pointer}
+.unlock button:hover,.mini:hover{background:#ffc861;color:#000}
+.unlock .m{font-family:var(--mono);font-size:12px;color:var(--dim)}
+.unlock .m.err{color:#ff4d7d}
+</style>
+<section class="jhead">
+  <div class="tag">JOURNAL</div>
+  <h1 class="page">LOGBOOK</h1>
+  <p class="lead">Study logs, working notes, and an ongoing attempt to read Buddhist ideas with the habits of a theoretical physicist.</p>
+  <div class="boards" id="boards"></div>
+  <div class="bdesc" id="bdesc"></div>
+  <div class="tools">
+    <input class="search" id="q" placeholder="grep entries ..." aria-label="Search entries">
+    <form class="unlock" id="unlock" autocomplete="off">
+      <input id="pw" type="password" placeholder="password" aria-label="Password for private entries">
+      <button type="submit">UNLOCK PRIVATE</button>
+      <span class="m" id="um"></span>
+    </form>
+  </div>
+</section>
+
+<style>
+.feed{display:flex;flex-direction:column;gap:18px;padding-top:0}
+.entry{display:grid;grid-template-columns:96px minmax(0,1fr);gap:22px;padding:24px 26px}
+@media(max-width:700px){.entry{grid-template-columns:1fr;gap:8px}}
+.when{font-family:var(--mono);font-size:13px;color:var(--dim);line-height:1.4}
+.when b{display:block;font-family:var(--disp);font-size:24px;color:#fff;letter-spacing:.04em}
+.chip2{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;padding:3px 8px;border:1px solid var(--c);color:var(--c);margin-bottom:8px}
+.entry h3{font-family:var(--disp);font-size:20px;color:#fff;letter-spacing:.03em;margin-bottom:10px;line-height:1.3}
+.body{font-size:18px;color:#d3d9f7}
+.body p,.body ul,.body ol,.body blockquote{margin-bottom:12px}
+.body ul,.body ol{padding-left:22px}
+.body h3,.body h4,.body h5{font-family:var(--disp);color:#fff;margin:14px 0 8px;font-size:16px;letter-spacing:.05em}
+.body code{font-family:var(--mono);font-size:.88em;background:rgba(0,246,255,.08);padding:1px 5px;color:var(--yel)}
+.body blockquote{border-left:3px solid var(--c,var(--mag));padding-left:14px;color:#bfc6ea;font-style:italic}
+.body .katex{font-size:1.05em}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:12px}
+.thumbs button{all:unset;cursor:pointer;aspect-ratio:1;overflow:hidden;border:1px solid var(--line)}
+.thumbs button:focus-visible{outline:2px solid var(--yel)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.thumbs button:hover img{transform:scale(1.06)}
+.pdf{margin-top:12px;border:1px solid var(--line);background:rgba(0,0,0,.35)}
+.pdf .bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;font-family:var(--mono);font-size:13px}
+.pdf .bar span{flex:1;min-width:0;overflow-wrap:anywhere;color:#fff}
+.pdf .bar a,.pdf .bar button{font-family:var(--mono);font-size:12px;color:var(--cyan);background:none;border:1px solid var(--line);padding:6px 10px;cursor:pointer;min-height:36px;display:inline-flex;align-items:center}
+.pdf iframe{width:100%;height:70vh;border:0;display:block;background:#fff}
+.locked h3{color:#ffc861}
+.locked .body{color:var(--dim);font-family:var(--mono);font-size:14px}
+.empty{padding:40px 30px;text-align:center;font-family:var(--mono);color:var(--dim)}
+.lb{position:fixed;inset:0;z-index:80;background:rgba(3,2,10,.92);display:none;place-items:center;padding:20px}
+.lb.show{display:grid}
+.lb img{max-width:100%;max-height:88vh;box-shadow:0 0 40px rgba(0,246,255,.3)}
+.lb button{position:absolute;top:16px;right:20px;font-family:var(--mono);font-size:14px;background:none;border:1px solid var(--cyan);color:var(--cyan);padding:8px 14px;cursor:pointer;min-height:44px}
+.count{font-family:var(--mono);font-size:12px;color:var(--dim);margin-top:4px}
+</style>
+<section class="feed" id="feed" style="padding-top:0" aria-live="polite"></section>
+<section style="padding-top:0;min-height:0"><div class="count" id="count"></div>
+  <div class="links" style="margin-top:20px"><a href="write.html">✎ write (owner only)</a></div></section>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-label="Image viewer"><button type="button" id="lbx">CLOSE ✕</button><img id="lbimg" alt=""></div>
+
+<script src="assets/core.js"></script>
+<script src="assets/journal.js"></script>
+<script>
+{
+const B = J.BOARDS;
+let entries = [], board = 'all', unlocked = {}, pw = null;
+try { pw = sessionStorage.getItem('bl-about'); } catch(e){}
+
+const $ = id => document.getElementById(id);
+const counts = () => { const c = {all: entries.length}; entries.forEach(e => c[e.board] = (c[e.board]||0) + 1); return c; };
+
+function renderBoards(){
+  const c = counts();
+  const items = [['all', {zh:'全部', en:'All entries', c:'#e4e9ff', d:'Everything, newest first.'}], ...Object.entries(B)];
+  $('boards').innerHTML = items.map(([k,b]) =>
+    `<button class="board ${k===board?'on':''}" data-b="${k}" style="--c:${b.c}" type="button"><span class="n">${c[k]||0}</span><span class="zh">${b.zh}</span><b>${J.esc(b.en).toUpperCase()}</b></button>`).join('');
+  $('bdesc').textContent = (board === 'all' ? 'Everything, newest first.' : B[board].d);
+  document.querySelectorAll('.board').forEach(x => x.onclick = () => { board = x.dataset.b; renderBoards(); renderFeed(); });
+}
+
+function filesHtml(files){
+  const imgs = files.filter(f => /^image\//.test(f.type)), pdfs = files.filter(f => f.type === 'application/pdf'), other = files.filter(f => !/^image\//.test(f.type) && f.type !== 'application/pdf');
+  let h = '';
+  if (imgs.length) h += `<div class="thumbs">${imgs.map(f => `<button type="button" data-src="${J.esc(f.url)}" aria-label="Open image ${J.esc(f.name)}"><img src="${J.esc(f.url)}" alt="${J.esc(f.name)}" loading="lazy"></button>`).join('')}</div>`;
+  pdfs.forEach(f => h += `<div class="pdf"><div class="bar"><span>📄 ${J.esc(f.name)}</span><button type="button" data-pdf="${J.esc(f.url)}">PREVIEW</button><a href="${J.esc(f.url)}" target="_blank" rel="noopener">OPEN</a></div></div>`);
+  other.forEach(f => h += `<div class="pdf"><div class="bar"><span>${J.esc(f.name)}</span><a href="${J.esc(f.url)}" target="_blank" rel="noopener">OPEN</a></div></div>`);
+  return h;
+}
+
+function view(e){
+  if (e.locked && !unlocked[e.id]) return {title:'Private entry', body:'', html:'<div class="body">🔒 encrypted · unlock with the password above</div>', files:[]};
+  const d = e.locked ? unlocked[e.id] : e;
+  return {title:d.title, body:d.body, html:`<div class="body">${J.md(d.body)}</div>`, files:(d.files||[]).map(f => ({...f, url: f.url || f.path}))};
+}
+
+function renderFeed(){
+  const q = $('q').value.toLowerCase();
+  const list = entries.filter(e => board === 'all' || e.board === board).filter(e => {
+    if (!q) return true; const v = view(e); return (v.title + ' ' + v.body).toLowerCase().includes(q);
+  });
+  $('feed').innerHTML = list.length ? list.map(e => {
+    const b = B[e.board] || B.log, v = view(e), [y,m,d] = (e.date||'').split('-');
+    return `<article class="panel entry ${e.locked && !unlocked[e.id] ? 'locked' : ''}" style="--c:${b.c}">
+      <div class="when"><b>${d||''}</b>${y||''}.${m||''}</div>
+      <div><span class="chip2">${b.zh} · ${J.esc(b.en)}${e.locked ? ' · 🔒' : ''}</span>
+        <h3>${J.esc(v.title || 'Untitled')}</h3>${v.html}${filesHtml(v.files)}</div></article>`;
+  }).join('') : `<div class="panel empty">${entries.length ? 'No entries match.' : 'No entries yet — the first one is on its way.'}</div>`;
+  $('count').textContent = `> ${list.length} / ${entries.length} entries`;
+  document.querySelectorAll('.entry .body').forEach(J.math);
+  document.querySelectorAll('.thumbs button').forEach(x => x.onclick = () => { $('lbimg').src = x.dataset.src; $('lb').classList.add('show'); $('lbx').focus(); });
+  document.querySelectorAll('[data-pdf]').forEach(x => x.onclick = () => {
+    const box = x.closest('.pdf'), fr = box.querySelector('iframe');
+    if (fr){ fr.remove(); x.textContent = 'PREVIEW'; } else { const f = document.createElement('iframe'); f.src = x.dataset.pdf; f.title = 'PDF preview'; box.append(f); x.textContent = 'HIDE'; }
+  });
+}
+$('lbx').onclick = () => $('lb').classList.remove('show');
+$('lb').onclick = e => { if (e.target.id === 'lb') $('lb').classList.remove('show'); };
+addEventListener('keydown', e => { if (e.key === 'Escape') $('lb').classList.remove('show'); });
+$('q').oninput = renderFeed;
+
+async function unlockAll(p){
+  const locked = entries.filter(e => e.locked && !unlocked[e.id]);
+  let ok = 0;
+  for (const e of locked){
+    try {
+      const k = await J.key(p, J.unb64(e.s));
+      const meta = JSON.parse(J.unutf8(await J.open(k, e.v, J.unb64(e.c))));
+      for (const f of meta.files || []){
+        const r = await fetch(f.path, {cache:'no-store'});
+        const plain = await J.open(k, f.iv, new Uint8Array(await r.arrayBuffer()));
+        f.url = URL.createObjectURL(new Blob([plain], {type:f.type}));
+      }
+      unlocked[e.id] = meta; ok++;
+    } catch(err){}
+  }
+  return {ok, total: locked.length};
+}
+$('unlock').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const p = $('pw').value; if (!p) return;
+  $('um').className = 'm'; $('um').textContent = 'decrypting…';
+  const r = await unlockAll(p);
+  if (r.ok){ pw = p; try { sessionStorage.setItem('bl-about', p); } catch(e){} $('um').textContent = `unlocked ${r.ok}`; renderFeed(); if (r.ok === r.total) $('unlock').classList.remove('show'); }
+  else { $('um').className = 'm err'; $('um').textContent = 'wrong password'; }
+});
+
+(async () => {
+  try {
+    const r = await fetch(J.INDEX + '?t=' + Date.now(), {cache:'no-store'});
+    if (r.ok) entries = ((await r.json()).entries || []).sort((a,b) => (b.date||'').localeCompare(a.date||'') || (b.t||0) - (a.t||0));
+  } catch(e){}
+  const b0 = location.hash.slice(1); if (B[b0]) board = b0;
+  renderBoards(); renderFeed();
+  if (entries.some(e => e.locked)){
+    $('unlock').classList.add('show');
+    if (pw){ const r = await unlockAll(pw); if (r.ok){ renderFeed(); if (r.ok === r.total) $('unlock').classList.remove('show'); } }
+  }
+})();
+}
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="document.querySelectorAll('.entry .body').forEach(J.math)"></script>
+</body>
+</html>

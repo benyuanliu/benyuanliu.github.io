@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Write // Benyuan Liu</title>
+<meta name="claude:search" content="Owner-only editor for a personal website's journal. Connect once with a GitHub access token kept on this device, then write a study log, note or Buddhism-and-physics entry in markdown with live math preview, attach photos or PDFs, optionally encrypt it with a password, and publish; existing entries can be deleted. Neon cyberpunk styling on a dark ground.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=JetBrains+Mono:wght@300;400;600&family=Rajdhani:wght@400;500;600&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.w{max-width:980px}
+label.l{display:block;font-family:var(--mono);font-size:12px;color:var(--mag);letter-spacing:.12em;margin:18px 0 6px}
+.in,select.in,textarea.in{width:100%;font-family:var(--mono);font-size:16px;background:rgba(0,0,0,.55);border:1px solid var(--line);color:var(--txt);padding:11px 14px;outline:none;min-height:46px}
+textarea.in{min-height:260px;line-height:1.6;resize:vertical}
+.in:focus{border-color:var(--cyan);box-shadow:0 0 14px rgba(0,246,255,.35)}
+.row2{display:grid;grid-template-columns:180px minmax(0,1fr);gap:14px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+button.btn{cursor:pointer;font-family:var(--disp);font-size:13px;letter-spacing:.15em;min-height:46px}
+button.btn:disabled{opacity:.4;cursor:wait}
+.drop{margin-top:6px;border:1.5px dashed var(--line);padding:22px;text-align:center;font-family:var(--mono);font-size:13px;color:var(--dim);cursor:pointer;transition:.2s}
+.drop.over,.drop:hover{border-color:var(--cyan);color:var(--cyan);background:rgba(0,246,255,.05)}
+.files{display:flex;flex-direction:column;gap:6px;margin-top:10px;font-family:var(--mono);font-size:13px}
+.files div{display:flex;gap:10px;align-items:center;border:1px solid var(--line);padding:6px 10px}
+.files span{flex:1;min-width:0;overflow-wrap:anywhere}
+.files img{width:42px;height:42px;object-fit:cover}
+.files button{background:none;border:1px solid var(--red);color:var(--red);font-family:var(--mono);cursor:pointer;padding:4px 8px;min-height:32px}
+.prev{margin-top:10px;padding:18px 20px;font-size:18px;color:#d3d9f7;display:none}
+.prev.show{display:block}
+.prev p,.prev ul,.prev ol,.prev blockquote{margin-bottom:12px}.prev ul,.prev ol{padding-left:22px}
+.prev code{font-family:var(--mono);color:var(--yel)}
+.lock{display:flex;gap:10px;align-items:center;margin-top:18px;font-size:17px;flex-wrap:wrap}
+.lock input[type=checkbox]{width:20px;height:20px;accent-color:#ffc861}
+.pwrow{display:none;gap:10px;margin-top:8px;flex-wrap:wrap}.pwrow.show{display:flex}
+.pwrow .in{flex:1;min-width:180px}
+.log{font-family:var(--mono);font-size:13px;margin-top:16px;white-space:pre-line;color:var(--lime);min-height:20px}
+.log.err{color:#ff4d7d}
+.ok{color:var(--lime)}
+.hint{font-size:16.5px;color:#c4cbef}
+.hint ol{padding-left:22px}.hint li{margin:6px 0}
+.list{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.it{display:flex;gap:12px;align-items:center;border:1px solid var(--line);padding:10px 14px;font-family:var(--mono);font-size:13px;flex-wrap:wrap}
+.it span{flex:1;min-width:0;overflow-wrap:anywhere;color:#fff}
+.it .d{color:var(--dim);flex:none}
+.it button{background:none;border:1px solid var(--red);color:var(--red);font-family:var(--mono);font-size:12px;cursor:pointer;padding:6px 10px;min-height:36px}
+.it button.arm{background:var(--red);color:#000}
+#app[hidden],#connect[hidden]{display:none}
+</style>
+</head>
+<body data-page="journal">
+<canvas id="bg" data-bg="neural" aria-hidden="true"></canvas>
+<div class="aurora"></div><div class="noise"></div><div class="scan"></div>
+
+<main>
+<section class="w">
+  <div class="tag">OWNER CONSOLE</div>
+  <h1 class="page">WRITE AN ENTRY</h1>
+
+  <!-- connect -->
+  <div class="panel" id="connect" hidden>
+    <div class="hint">
+      <p>This page publishes straight to your GitHub repository, so it needs a <b>GitHub access token</b> that only you have. It is kept in this browser on this device and is never put into the website.</p>
+      <ol>
+        <li>Create a fine-grained token for the repository <code>benyuanliu/benyuanliu.github.io</code> only, with <b>Contents: Read and write</b>.</li>
+        <li>Paste it below and press CONNECT.</li>
+      </ol>
+    </div>
+    <label class="l" for="tok">GITHUB TOKEN</label>
+    <input class="in" id="tok" type="password" autocomplete="off" placeholder="github_pat_…">
+    <div class="btns"><button class="btn" id="saveTok" type="button">CONNECT</button>
+      <a class="btn m" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">CREATE TOKEN ↗</a></div>
+    <div class="log" id="clog"></div>
+  </div>
+
+  <!-- compose -->
+  <div id="app" hidden>
+    <div class="panel">
+      <div class="row2">
+        <div><label class="l" for="date">DATE</label><input class="in" id="date" type="date"></div>
+        <div><label class="l" for="board">BOARD</label><select class="in" id="board"></select></div>
+      </div>
+      <label class="l" for="title">TITLE</label>
+      <input class="in" id="title" placeholder="e.g. 读《心经》：空与真空涨落">
+      <label class="l" for="body">TEXT · markdown · math with $…$ or $$…$$</label>
+      <textarea class="in" id="body" placeholder="Write here…&#10;&#10;- lists with -&#10;**bold**, *italic*, `code`, [links](https://…)&#10;$\langle \delta\phi^2 \rangle \sim 1/\lambda$"></textarea>
+      <div class="btns" style="margin-top:10px"><button class="btn" id="pv" type="button" style="font-size:11px;min-height:38px;padding:8px 14px">PREVIEW</button></div>
+      <div class="prev panel" id="prev"></div>
+
+      <label class="l">ATTACHMENTS · photos or PDF</label>
+      <div class="drop" id="drop" tabindex="0" role="button">drop files here or click to choose · photos are resized and their location data removed</div>
+      <input type="file" id="file" multiple accept="image/*,application/pdf" hidden>
+      <div class="files" id="flist"></div>
+
+      <div class="lock"><input type="checkbox" id="priv"><label for="priv">🔒 Private — encrypt this entry; it opens only with a password</label></div>
+      <div class="pwrow" id="pwrow">
+        <input class="in" id="pw1" type="password" placeholder="password" autocomplete="new-password">
+        <input class="in" id="pw2" type="password" placeholder="repeat password" autocomplete="new-password">
+      </div>
+
+      <div class="btns"><button class="btn" id="pub" type="button">PUBLISH</button><a class="btn m" href="journal.html">VIEW JOURNAL</a></div>
+      <div class="log" id="log"></div>
+    </div>
+
+    <div class="panel" style="margin-top:26px">
+      <div class="tag" style="margin:0">MANAGE</div>
+      <div class="list" id="list"></div>
+      <div class="btns"><button class="btn m" id="forget" type="button" style="font-size:11px;min-height:38px;padding:8px 14px">FORGET TOKEN ON THIS DEVICE</button></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<script src="assets/core.js"></script>
+<script src="assets/journal.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const API = `https://api.github.com/repos/${J.OWNER}/${J.REPO}`;
+let token = null; try { token = localStorage.getItem('bl-gh-token'); } catch(e){}
+let picked = [];
+
+async function gh(path, opts = {}){
+  const r = await fetch(API + path, {...opts, headers:{Authorization:'Bearer ' + token, Accept:'application/vnd.github+json', 'X-GitHub-Api-Version':'2022-11-28', ...(opts.body ? {'Content-Type':'application/json'} : {})}});
+  if (!r.ok && !(opts.ok404 && r.status === 404)){ let m = ''; try { m = (await r.json()).message; } catch(e){} const er = new Error(`GitHub ${r.status}: ${m}`); er.status = r.status; throw er; }
+  return r;
+}
+const cpath = p => '/contents/' + p.split('/').map(encodeURIComponent).join('/');
+async function getIndex(){
+  const r = await gh(cpath(J.INDEX) + '?ref=' + J.BRANCH + '&t=' + Date.now(), {ok404:true, cache:'no-store'});
+  if (r.status === 404) return {data:{entries:[]}, sha:null};
+  const j = await r.json(); return {data: JSON.parse(J.unutf8(J.unb64(j.content.replace(/\n/g,'')))), sha: j.sha};
+}
+async function put(path, u8, msg, sha){
+  const body = {message:msg, content:J.b64(u8), branch:J.BRANCH}; if (sha) body.sha = sha;
+  return (await gh(cpath(path), {method:'PUT', body:JSON.stringify(body)})).json();
+}
+async function remove(path, msg){
+  const r = await gh(cpath(path) + '?ref=' + J.BRANCH, {ok404:true, cache:'no-store'}); if (r.status === 404) return false;
+  const sha = (await r.json()).sha;
+  await gh(cpath(path), {method:'DELETE', body:JSON.stringify({message:msg, sha, branch:J.BRANCH})});
+  return true;
+}
+async function saveIndex(mutate, msg){
+  for (let tries = 0; tries < 3; tries++){
+    const {data, sha} = await getIndex(); mutate(data);
+    try { return await put(J.INDEX, J.utf8(JSON.stringify(data, null, 1)), msg, sha); }
+    catch(e){ if (e.status !== 409 && e.status !== 422) throw e; }
+  }
+  throw new Error('index update kept conflicting, try again');
+}
+
+// ---------- connect ----------
+async function connect(){
+  $('clog').className = 'log'; $('clog').textContent = 'checking…';
+  try {
+    const r = await gh('', {cache:'no-store'}); const j = await r.json();
+    if (!j.permissions || !j.permissions.push) throw new Error('this token cannot write to the repository');
+    $('connect').hidden = true; $('app').hidden = false; loadList();
+  } catch(e){
+    $('connect').hidden = false; $('app').hidden = true;
+    $('clog').className = 'log err'; $('clog').textContent = token ? 'could not connect — ' + e.message : '';
+  }
+}
+$('saveTok').onclick = () => { token = $('tok').value.trim(); if (!token) return; try { localStorage.setItem('bl-gh-token', token); } catch(e){} $('tok').value = ''; connect(); };
+$('forget').onclick = () => { try { localStorage.removeItem('bl-gh-token'); } catch(e){} token = null; $('app').hidden = true; $('connect').hidden = false; $('clog').textContent = 'token removed from this device'; };
+
+// ---------- compose ----------
+$('date').value = J.today();
+$('board').innerHTML = Object.entries(J.BOARDS).map(([k,b]) => `<option value="${k}">${b.zh} · ${J.esc(b.en)}</option>`).join('');
+$('pv').onclick = () => { const p = $('prev'); p.classList.toggle('show'); p.innerHTML = J.md($('body').value) || '<i>nothing yet</i>'; J.math(p); };
+$('body').oninput = () => { const p = $('prev'); if (p.classList.contains('show')){ p.innerHTML = J.md($('body').value); J.math(p); } };
+$('priv').onchange = () => { $('pwrow').classList.toggle('show', $('priv').checked); let s = null; try { s = sessionStorage.getItem('bl-about'); } catch(e){} if (s && !$('pw1').value){ $('pw1').value = s; $('pw2').value = s; } };
+
+function renderFiles(){
+  $('flist').innerHTML = picked.map((f,i) => `<div>${/^image\//.test(f.type) ? `<img src="${URL.createObjectURL(f)}" alt="">` : '📄'}<span>${J.esc(f.name)} · ${(f.size/1048576).toFixed(1)} MB</span><button type="button" data-i="${i}">remove</button></div>`).join('');
+  document.querySelectorAll('#flist button').forEach(b => b.onclick = () => { picked.splice(+b.dataset.i, 1); renderFiles(); });
+}
+function addFiles(list){
+  for (const f of list){
+    if (!/^image\//.test(f.type) && f.type !== 'application/pdf') continue;
+    if (f.size > 25 * 1048576){ $('log').className = 'log err'; $('log').textContent = `${f.name} is over 25 MB — please compress it first`; continue; }
+    picked.push(f);
+  }
+  renderFiles();
+}
+$('drop').onclick = () => $('file').click();
+$('drop').onkeydown = e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); $('file').click(); } };
+$('file').onchange = e => { addFiles(e.target.files); e.target.value = ''; };
+['dragover','dragenter'].forEach(t => $('drop').addEventListener(t, e => { e.preventDefault(); $('drop').classList.add('over'); }));
+['dragleave','drop'].forEach(t => $('drop').addEventListener(t, e => { e.preventDefault(); $('drop').classList.remove('over'); }));
+$('drop').addEventListener('drop', e => addFiles(e.dataTransfer.files));
+
+const say = (t, err) => { $('log').className = 'log' + (err ? ' err' : ''); $('log').textContent = t; };
+
+$('pub').onclick = async () => {
+  const title = $('title').value.trim(), body = $('body').value, date = $('date').value || J.today(), board = $('board').value, priv = $('priv').checked;
+  if (!title && !body.trim() && !picked.length) return say('write something or attach a file first', true);
+  let pw = null;
+  if (priv){
+    pw = $('pw1').value; if (!pw) return say('enter a password for the private entry', true);
+    if (pw !== $('pw2').value) return say('the two passwords do not match', true);
+  }
+  $('pub').disabled = true;
+  const id = date + '-' + Math.random().toString(36).slice(2, 8);
+  try {
+    let entry, k, salt;
+    if (priv){ salt = crypto.getRandomValues(new Uint8Array(16)); say('deriving key…'); k = await J.key(pw, salt); }
+    const files = [];
+    for (let i = 0; i < picked.length; i++){
+      let f = picked[i]; say(`uploading ${i+1}/${picked.length}: ${f.name}`);
+      f = await J.shrink(f);
+      const raw = new Uint8Array(await f.arrayBuffer());
+      if (priv){
+        const sealed = await J.seal(k, raw), path = `journal/files/${id}-${i+1}.bin`;
+        await put(path, sealed.c, `journal: private file`);
+        files.push({path, name:f.name, type:f.type, iv:sealed.iv});
+      } else {
+        const ext = (f.name.match(/\.\w+$/) || [''])[0].toLowerCase();
+        const path = `journal/files/${id}-${i+1}-${J.slug(f.name.replace(/\.\w+$/, ''))}${ext}`;
+        await put(path, raw, `journal: ${f.name}`);
+        files.push({path, name:f.name, type:f.type});
+      }
+    }
+    if (priv){
+      const meta = await J.seal(k, J.utf8(JSON.stringify({title, body, files})));
+      entry = {id, date, t:Date.now(), board, locked:true, s:J.b64(salt), v:meta.iv, c:J.b64(meta.c)};
+    } else entry = {id, date, t:Date.now(), board, title, body, files};
+    say('updating journal index…');
+    await saveIndex(d => { d.entries = d.entries || []; d.entries.unshift(entry); }, `journal: ${priv ? 'private entry' : title || 'new entry'}`);
+    if (priv) try { sessionStorage.setItem('bl-about', pw); } catch(e){}
+    say(`published ✓ — live on the journal in about a minute`);
+    $('title').value = ''; $('body').value = ''; picked = []; renderFiles(); $('prev').classList.remove('show');
+    loadList();
+  } catch(e){ say('failed — ' + e.message + (e.status === 401 ? ' (token expired? forget it and connect again)' : ''), true); }
+  $('pub').disabled = false;
+};
+
+// ---------- manage ----------
+async function loadList(){
+  try {
+    const {data} = await getIndex(); const es = data.entries || [];
+    $('list').innerHTML = es.length ? es.map(e => `<div class="it"><span class="d">${e.date}</span><span>${e.locked ? '🔒 private entry' : J.esc(e.title || 'Untitled')} · ${J.BOARDS[e.board] ? J.BOARDS[e.board].zh : e.board}</span><button type="button" data-id="${J.esc(e.id)}">delete</button></div>`).join('')
+      : '<div class="it"><span class="d">no entries yet</span></div>';
+    document.querySelectorAll('#list button').forEach(b => b.onclick = async () => {
+      if (!b.classList.contains('arm')){ b.classList.add('arm'); b.textContent = 'confirm delete'; setTimeout(() => { b.classList.remove('arm'); b.textContent = 'delete'; }, 4000); return; }
+      b.disabled = true; b.textContent = 'deleting…';
+      try {
+        const e = es.find(x => x.id === b.dataset.id);
+        const paths = e.locked ? null : (e.files || []).map(f => f.path);
+        await saveIndex(d => { d.entries = (d.entries || []).filter(x => x.id !== e.id); }, 'journal: delete entry');
+        if (paths) for (const p of paths) await remove(p, 'journal: delete file');
+        else { /* private files are named <id>-n.bin */ for (let n = 1; n <= 30; n++){ if (!(await remove(`journal/files/${e.id}-${n}.bin`, 'journal: delete file'))) break; } }
+        loadList();
+      } catch(err){ b.textContent = 'failed'; }
+    });
+  } catch(e){ $('list').innerHTML = `<div class="it"><span class="d">could not load entries — ${J.esc(e.message)}</span></div>`; }
+}
+
+token ? connect() : ($('connect').hidden = false);
+}
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+</body>
+</html>
