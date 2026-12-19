@@ -11,7 +11,7 @@ const CONFIG = {
 
 {
 const page = document.body.dataset.page;
-const pages = [["index.html","home","home"],["research.html","research","research"],["publications.html","papers","papers"],["astro.html","astro","astro ✦"],["about.html","about","about ☸"]];
+const pages = [["index.html","home","home"],["research.html","research","research"],["publications.html","papers","papers"],["journal.html","journal","journal ✎"],["astro.html","astro","astro ✦"],["about.html","about","about ☸"]];
 
 // nav
 const nav = document.createElement('nav');
